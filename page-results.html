@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAGE results | Austin Ulrigg</title>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } /* page changes fade; the rest is in css/style.css under "Changing pages" */</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="css/style.css?v=2026-11-27-look">
+<link rel="stylesheet" href="css/toroidal.css?v=2026-11-27-look">
+<style>
+/* The PAGE results table. Everything here is drawn by this page and data/page-results.csv. */
+#torus-db .pr-lead {max-width:65ch;margin-top:14px;line-height:1.7;}
+#torus-db .pr-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:740px;}
+#torus-db .pr-toolbar .td-search {flex:1 1 260px;}
+#torus-db .pr-toolbar select {flex:0 1 280px;}
+#torus-db th button {background:none;border:0;padding:0;cursor:pointer;color:inherit;text-align:inherit;}
+#torus-db th[aria-sort] button::after {content:" \2193";}
+#torus-db th[aria-sort="ascending"] button::after {content:" \2191";}
+#torus-db td {padding:9px 15px;border-bottom:1px solid #d6d9de;text-align:right;}
+#torus-db td.pr-fam {color:#414851;font-size:17px;}
+#torus-db th.pr-left, #torus-db td.pr-left {text-align:left;}
+#torus-db .pr-mark {font-size:13px;vertical-align:super;margin-left:2px;color:#5802a8;}
+#torus-db .pr-note {color:#414851;font-size:16px;}
+@media(max-width:760px){#torus-db td {padding:8px 10px;}}
+</style>
+</head>
+<body class="theme-data">
+<div class="page">
+<header class="header">
+      <a class="brand" href="index.html">Austin Ulrigg</a>
+      <nav class="tabs" aria-label="Primary">
+        <a class="tab" href="index.html">About</a>
+        <a class="tab" href="research.html">Research</a>
+        <a class="tab" href="cv.html">CV</a>
+        <a class="tab" href="writing.html">Writing</a>
+        <a class="tab" href="tutoring.html">Tutoring</a>
+      </nav>
+      <div class="subnav">
+        <nav class="tabs" aria-label="Secondary">
+          <a class="tab is-active" href="tools.html" aria-current="page">Tools and data</a>
+        </nav>
+      </div>
+    </header>
+<main id="torus-db">
+<div class="td-shell">
+<div class="td-hero">
+<h1>PAGE results</h1>
+<p class="pr-lead">Graphs whose orientable genus has been computed exactly with <a href="https://arxiv.org/abs/2411.07347">PAGE</a>, with the time each computation took.</p>
+<nav class="td-page-links" aria-label="PAGE">
+<a href="https://genus.sandergi.com">Compute a genus</a>
+<a href="data/page-results.csv" download>Download the table (CSV)</a>
+</nav>
+</div>
+
+<div class="pr-toolbar">
+<label class="td-search"><input id="pr-search" type="search" aria-label="Search graphs by name" placeholder="Search by name, for example GP(8" autocomplete="off"></label>
+<select id="pr-family" aria-label="Family"><option value="">All families</option></select>
+</div>
+
+<div class="td-results-head">
+<div><strong id="pr-count" aria-live="polite">Loading graphs…</strong></div>
+</div>
+
+<div class="td-table-wrap" role="region" aria-label="PAGE results" tabindex="0">
+<table>
+<thead><tr id="pr-head"></tr></thead>
+<tbody id="pr-body"></tbody>
+</table>
+</div>
+<p id="pr-error" class="td-notice" role="alert" hidden>The table could not be loaded. <a href="data/page-results.csv">Download it directly.</a></p>
+
+<p class="td-credit">The first rows of this table come from the results table in <a href="https://github.com/SanderGi/Genus">Alexander Metzger’s Genus repository</a>. Times marked <span class="pr-mark">†</span> are from that table. The other times were measured on a MacBook Pro with an M4 Pro chip. A time is the length of the whole PAGE run, including the search that proves no embedding of smaller genus exists.</p>
+</div>
+</main>
+<footer class="footer"><span>&copy; 2026 Austin Ulrigg</span><a href="tools.html">Tools and data</a></footer>
+</div>
+<script>
+(function () {
+  var COLS = [
+    {key: "graph", label: "Graph", left: true},
+    {key: "family", label: "Family", left: true},
+    {key: "vertices", label: "Vertices", num: true},
+    {key: "edges", label: "Edges", num: true},
+    {key: "genus", label: "Genus", num: true},
+    {key: "page_seconds", label: "Time (s)", num: true}
+  ];
+  var rows = [], sortKey = "family", sortDir = 1;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function parseCSV(text) {
+    var out = [], row = [], field = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+        else field += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n") { row.push(field); out.push(row); row = []; field = ""; }
+      else if (c !== "\r") field += c;
+    }
+    if (field !== "" || row.length) { row.push(field); out.push(row); }
+    var head = out.shift();
+    return out.filter(function (r) { return r.length === head.length; }).map(function (r) {
+      var o = {}; head.forEach(function (h, j) { o[h] = r[j]; }); return o;
+    });
+  }
+
+  function natural(a, b) {
+    return String(a).localeCompare(String(b), undefined, {numeric: true, sensitivity: "base"});
+  }
+
+  function value(r, key) {
+    if (key === "page_seconds") return r.page_seconds === "" ? Infinity : parseFloat(r.page_seconds);
+    if (key === "vertices" || key === "edges" || key === "genus") return parseInt(r[key], 10);
+    return r[key];
+  }
+
+  function compare(a, b) {
+    var x = value(a, sortKey), y = value(b, sortKey);
+    var d = (typeof x === "number" && typeof y === "number") ? x - y : natural(x, y);
+    if (d === 0 && sortKey !== "vertices") d = value(a, "vertices") - value(b, "vertices");
+    if (d === 0) d = natural(a.graph, b.graph);
+    return d * sortDir;
+  }
+
+  function head() {
+    $("pr-head").innerHTML = "";
+    COLS.forEach(function (c) {
+      var th = document.createElement("th");
+      if (c.left) th.className = "pr-left";
+      if (c.key === sortKey) th.setAttribute("aria-sort", sortDir > 0 ? "ascending" : "descending");
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = c.label;
+      b.addEventListener("click", function () {
+        if (sortKey === c.key) sortDir = -sortDir; else { sortKey = c.key; sortDir = 1; }
+        render();
+      });
+      th.appendChild(b); $("pr-head").appendChild(th);
+    });
+  }
+
+  function timeCell(r) {
+    var td = document.createElement("td");
+    if (r.page_seconds !== "") {
+      var s = parseFloat(r.page_seconds);
+      td.textContent = s < 10 ? s.toFixed(3) : s < 100 ? s.toFixed(1) : String(Math.round(s));
+    } else {
+      td.textContent = r.time_note && r.time_note !== "---" ? r.time_note : "";
+      td.className = "pr-note";
+    }
+    if (r.timed_on !== "MacBook Pro M4 Pro") {
+      var m = document.createElement("span"); m.className = "pr-mark"; m.textContent = "†";
+      m.title = "Time from Alexander Metzger's table"; td.appendChild(m);
+    }
+    return td;
+  }
+
+  function render() {
+    head();
+    var q = $("pr-search").value.trim().toLowerCase().replace(/\s+/g, "");
+    var fam = $("pr-family").value;
+    var shown = rows.filter(function (r) {
+      return (!fam || r.family === fam) && (!q || r.graph.toLowerCase().replace(/\s+/g, "").indexOf(q) >= 0);
+    }).sort(compare);
+    var body = $("pr-body"); body.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    shown.forEach(function (r) {
+      var tr = document.createElement("tr");
+      COLS.forEach(function (c) {
+        if (c.key === "page_seconds") { tr.appendChild(timeCell(r)); return; }
+        var td = document.createElement("td");
+        td.textContent = r[c.key];
+        if (c.left) td.className = "pr-left" + (c.key === "family" ? " pr-fam" : "");
+        tr.appendChild(td);
+      });
+      frag.appendChild(tr);
+    });
+    body.appendChild(frag);
+    $("pr-count").textContent = shown.length === rows.length
+      ? rows.length + " graphs"
+      : shown.length + " of " + rows.length + " graphs";
+  }
+
+  fetch("data/page-results.csv", {cache: "no-cache"}).then(function (res) {
+    if (!res.ok) throw new Error(res.status);
+    return res.text();
+  }).then(function (text) {
+    rows = parseCSV(text);
+    var fams = {}; rows.forEach(function (r) { fams[r.family] = (fams[r.family] || 0) + 1; });
+    Object.keys(fams).sort(natural).forEach(function (f) {
+      var o = document.createElement("option"); o.value = f; o.textContent = f + " (" + fams[f] + ")";
+      $("pr-family").appendChild(o);
+    });
+    $("pr-search").addEventListener("input", render);
+    $("pr-family").addEventListener("change", render);
+    render();
+  }).catch(function () {
+    $("pr-count").textContent = "";
+    $("pr-error").hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

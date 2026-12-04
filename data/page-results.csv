@@ -1,0 +1,617 @@
+graph,family,vertices,edges,genus,page_seconds,time_note,timed_on
+"Cay(Z3 x Z3; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,9,27,1,0.003,,MacBook Pro M4 Pro
+"Cay(Z3 x Z3; (0,1) (1,0) (1,2))",Cayley graph of an abelian group,9,27,1,0.004,,MacBook Pro M4 Pro
+"Cay(Z2 x Z6; (0,1) (0,3) (1,0))",Cayley graph of an abelian group,12,24,2,0.005,,MacBook Pro M4 Pro
+"Cay(Z2 x Z6; (0,1) (1,0) (1,3))",Cayley graph of an abelian group,12,24,1,0.005,,MacBook Pro M4 Pro
+"Cay(Z2 x Z6; (0,1) (0,3) (1,0) (1,2))",Cayley graph of an abelian group,12,36,4,0.007,,MacBook Pro M4 Pro
+"Cay(Z3 x Z4; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,12,36,1,0.003,,MacBook Pro M4 Pro
+"Cay(Z3 x Z5; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,15,45,1,0.006,,MacBook Pro M4 Pro
+"Cay(Z2 x Z8; (0,1) (0,4) (1,0))",Cayley graph of an abelian group,16,32,2,0.008,,MacBook Pro M4 Pro
+"Cay(Z2 x Z8; (0,1) (1,0) (1,4))",Cayley graph of an abelian group,16,32,1,0.006,,MacBook Pro M4 Pro
+"Cay(Z2 x Z8; (0,1) (0,3) (1,0))",Cayley graph of an abelian group,16,40,3,0.005,,MacBook Pro M4 Pro
+"Cay(Z4 x Z4; (0,1) (1,0) (2,2))",Cayley graph of an abelian group,16,40,4,0.079,,MacBook Pro M4 Pro
+"Cay(Z4 x Z4; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,16,48,1,0.007,,MacBook Pro M4 Pro
+"Cay(Z4 x Z4; (0,1) (1,0) (1,2))",Cayley graph of an abelian group,16,48,5,0.006,,MacBook Pro M4 Pro
+"Cay(Z4 x Z4; (0,1) (1,0) (1,2) (2,1))",Cayley graph of an abelian group,16,64,9,0.008,,MacBook Pro M4 Pro
+"Cay(Z3 x Z6; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,18,54,1,0.005,,MacBook Pro M4 Pro
+"Cay(Z2 x Z10; (0,1) (0,5) (1,0))",Cayley graph of an abelian group,20,40,2,0.006,,MacBook Pro M4 Pro
+"Cay(Z2 x Z10; (0,5) (1,0) (1,1))",Cayley graph of an abelian group,20,40,1,0.008,,MacBook Pro M4 Pro
+"Cay(Z2 x Z10; (0,1) (0,3) (1,0))",Cayley graph of an abelian group,20,50,5,7.686,,MacBook Pro M4 Pro
+"Cay(Z2 x Z10; (0,1) (0,3) (1,1))",Cayley graph of an abelian group,20,60,6,0.014,,MacBook Pro M4 Pro
+"Cay(Z2 x Z10; (0,1) (1,2) (1,4))",Cayley graph of an abelian group,20,60,6,0.012,,MacBook Pro M4 Pro
+"Cay(Z4 x Z5; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,20,60,1,0.007,,MacBook Pro M4 Pro
+"Cay(Z3 x Z7; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,21,63,1,0.007,,MacBook Pro M4 Pro
+"Cay(Z2 x Z12; (0,1) (0,6) (1,0))",Cayley graph of an abelian group,24,48,2,0.006,,MacBook Pro M4 Pro
+"Cay(Z2 x Z12; (0,1) (1,0) (1,6))",Cayley graph of an abelian group,24,48,1,0.009,,MacBook Pro M4 Pro
+"Cay(Z2 x Z12; (0,1) (0,3) (1,0))",Cayley graph of an abelian group,24,60,5,0.144,,MacBook Pro M4 Pro
+"Cay(Z2 x Z12; (0,1) (0,5) (1,0))",Cayley graph of an abelian group,24,60,4,0.012,,MacBook Pro M4 Pro
+"Cay(Z4 x Z6; (0,1) (1,0) (2,3))",Cayley graph of an abelian group,24,60,4,0.062,,MacBook Pro M4 Pro
+"Cay(Z3 x Z8; (0,1) (0,3) (1,0))",Cayley graph of an abelian group,24,72,6,0.194,,MacBook Pro M4 Pro
+"Cay(Z4 x Z6; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,24,72,1,0.008,,MacBook Pro M4 Pro
+"Cay(Z4 x Z6; (0,1) (1,0) (1,2))",Cayley graph of an abelian group,24,72,7,0.018,,MacBook Pro M4 Pro
+"Cay(Z2 x Z12; (0,1) (0,3) (0,5) (1,0))",Cayley graph of an abelian group,24,84,10,0.014,,MacBook Pro M4 Pro
+"Cay(Z5 x Z5; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,25,75,1,0.011,,MacBook Pro M4 Pro
+"Cay(Z5 x Z5; (0,1) (1,0) (1,2))",Cayley graph of an abelian group,25,75,8,0.014,,MacBook Pro M4 Pro
+"Cay(Z3 x Z9; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,27,81,1,0.012,,MacBook Pro M4 Pro
+"Cay(Z2 x Z14; (0,1) (0,7) (1,0))",Cayley graph of an abelian group,28,56,2,0.012,,MacBook Pro M4 Pro
+"Cay(Z2 x Z14; (0,1) (0,3) (1,0))",Cayley graph of an abelian group,28,70,5,1.126,,MacBook Pro M4 Pro
+"Cay(Z2 x Z14; (0,1) (0,3) (1,1))",Cayley graph of an abelian group,28,84,8,0.015,,MacBook Pro M4 Pro
+"Cay(Z4 x Z7; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,28,84,1,0.013,,MacBook Pro M4 Pro
+"Cay(Z5 x Z6; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,30,90,1,0.015,,MacBook Pro M4 Pro
+"Cay(Z2 x Z16; (0,1) (0,8) (1,0))",Cayley graph of an abelian group,32,64,2,0.013,,MacBook Pro M4 Pro
+"Cay(Z4 x Z8; (0,1) (1,0) (2,4))",Cayley graph of an abelian group,32,80,6,6.970,,MacBook Pro M4 Pro
+"Cay(Z4 x Z8; (0,1) (1,0) (1,2))",Cayley graph of an abelian group,32,96,9,0.024,,MacBook Pro M4 Pro
+"Cay(Z5 x Z7; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,35,105,1,0.019,,MacBook Pro M4 Pro
+"Cay(Z2 x Z18; (0,1) (0,9) (1,0))",Cayley graph of an abelian group,36,72,2,0.019,,MacBook Pro M4 Pro
+"Cay(Z6 x Z6; (0,1) (1,0) (3,3))",Cayley graph of an abelian group,36,90,6,0.074,,MacBook Pro M4 Pro
+"Cay(Z6 x Z6; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,36,108,1,0.023,,MacBook Pro M4 Pro
+"Cay(Z2 x Z20; (0,10) (1,0) (1,1))",Cayley graph of an abelian group,40,80,2,0.017,,MacBook Pro M4 Pro
+"Cay(Z4 x Z10; (0,1) (1,0) (2,5))",Cayley graph of an abelian group,40,100,6,0.538,,MacBook Pro M4 Pro
+"Cay(Z6 x Z7; (0,1) (1,0) (1,1))",Cayley graph of an abelian group,42,126,1,0.044,,MacBook Pro M4 Pro
+"Cay(Z2 x Z22; (0,1) (0,11) (1,0))",Cayley graph of an abelian group,44,88,2,0.032,,MacBook Pro M4 Pro
+"Cay(Z6 x Z8; (0,1) (1,0) (3,2))",Cayley graph of an abelian group,48,144,13,0.108,,MacBook Pro M4 Pro
+"Cay(Z2 x Z30; (0,1) (0,15) (1,0))",Cayley graph of an abelian group,60,120,2,0.080,,MacBook Pro M4 Pro
+"Hamming(2,3)",Hamming,9,18,1,0.005,,MacBook Pro M4 Pro
+"J(5,2)",Johnson,10,30,2,0.004,,Alexander Metzger's table
+"J(6,2)",Johnson,15,60,5,23.101,,Alexander Metzger's table
+"J(6,3)",Johnson,20,90,7,19.374,,Alexander Metzger's table
+"J(7,2)",Johnson,21,105,8,0.011,,MacBook Pro M4 Pro
+"J(8,2)",Johnson,28,168,15,19.991,,MacBook Pro M4 Pro
+"Kneser K(5,2)",Kneser,10,15,1,0.003,,MacBook Pro M4 Pro
+"Kneser K(7,3)",Kneser,35,70,8,0.170,,MacBook Pro M4 Pro
+Paley(5),Paley,5,5,0,0.004,,MacBook Pro M4 Pro
+Paley(13),Paley,13,39,1,0.004,,MacBook Pro M4 Pro
+Paley(17),Paley,17,68,5,19.226,,MacBook Pro M4 Pro
+"H(5,1)",bipartite Kneser,10,20,1,0.003,,MacBook Pro M4 Pro
+"H(6,1)",bipartite Kneser,12,30,3,0.007,,MacBook Pro M4 Pro
+"H(7,2)",bipartite Kneser,42,210,33,1.379,,Alexander Metzger's table
+"H(8,2)",bipartite Kneser,56,420,78,0.031,,Alexander Metzger's table
+"H(9,2)",bipartite Kneser,72,756,154,0.088,,Alexander Metzger's table
+"H(10,2)",bipartite Kneser,90,1260,271,0.239,,Alexander Metzger's table
+"H(11,2)",bipartite Kneser,110,1980,441,0.692,,Alexander Metzger's table
+"H(12,2)",bipartite Kneser,132,2970,678,1.718,,Alexander Metzger's table
+"H(13,2)",bipartite Kneser,156,4290,996,17.587,,Alexander Metzger's table
+"H(14,2)",bipartite Kneser,182,6006,1412,9.368,,Alexander Metzger's table
+"H(15,2)",bipartite Kneser,210,8190,1944,20.644,,Alexander Metzger's table
+"H(16,2)",bipartite Kneser,240,10920,2611,41.983,,Alexander Metzger's table
+"H(17,2)",bipartite Kneser,272,14280,3435,86.363,,Alexander Metzger's table
+"H(18,2)",bipartite Kneser,306,18360,4438,162.012,,Alexander Metzger's table
+"H(19,2)",bipartite Kneser,342,23256,5644,294.326,,Alexander Metzger's table
+"H(20,2)",bipartite Kneser,380,29070,7079,522.602,,Alexander Metzger's table
+"H(43,2)",bipartite Kneser,1806,740460,184213,,days,Alexander Metzger's table
+"(3,3)-cage",cage,4,6,0,0.004,,Alexander Metzger's table
+"(3,4)-cage",cage,6,9,1,0.003,,Alexander Metzger's table
+"(3,5)-cage",cage,10,15,1,0.005,,Alexander Metzger's table
+"(3,6)-cage",cage,14,21,1,0.005,,Alexander Metzger's table
+"(4,5)-cage",cage,19,38,4,0.064,,Alexander Metzger's table
+"(3,7)-cage",cage,24,36,2,0.005,,Alexander Metzger's table
+"(4,6)-cage",cage,26,52,6,0.016,,Alexander Metzger's table
+"(3,8)-cage",cage,30,45,4,0.016,,Alexander Metzger's table
+"(3,9)-cage #1 of 18",cage,58,87,7,0.222,,Alexander Metzger's table
+"(3,9)-cage #10 of 18",cage,58,87,7,0.215,,Alexander Metzger's table
+"(3,9)-cage #11 of 18",cage,58,87,7,0.204,,Alexander Metzger's table
+"(3,9)-cage #12 of 18",cage,58,87,7,1.273,,Alexander Metzger's table
+"(3,9)-cage #13 of 18",cage,58,87,7,0.839,,Alexander Metzger's table
+"(3,9)-cage #14 of 18",cage,58,87,7,1.056,,Alexander Metzger's table
+"(3,9)-cage #15 of 18",cage,58,87,7,0.530,,Alexander Metzger's table
+"(3,9)-cage #16 of 18",cage,58,87,7,0.208,,Alexander Metzger's table
+"(3,9)-cage #17 of 18",cage,58,87,7,0.879,,Alexander Metzger's table
+"(3,9)-cage #18 of 18",cage,58,87,7,0.849,,Alexander Metzger's table
+"(3,9)-cage #2 of 18",cage,58,87,7,1.018,,Alexander Metzger's table
+"(3,9)-cage #3 of 18",cage,58,87,7,1.851,,Alexander Metzger's table
+"(3,9)-cage #4 of 18",cage,58,87,7,0.301,,Alexander Metzger's table
+"(3,9)-cage #5 of 18",cage,58,87,7,0.380,,Alexander Metzger's table
+"(3,9)-cage #6 of 18",cage,58,87,7,0.330,,Alexander Metzger's table
+"(3,9)-cage #7 of 18",cage,58,87,7,0.639,,Alexander Metzger's table
+"(3,9)-cage #8 of 18",cage,58,87,7,1.024,,Alexander Metzger's table
+"(3,9)-cage #9 of 18",cage,58,87,7,0.903,,Alexander Metzger's table
+"(3,10)-cage #1 of 3",cage,70,105,9,0.138,,Alexander Metzger's table
+"(3,10)-cage #2 of 3",cage,70,105,9,0.694,,Alexander Metzger's table
+"(3,10)-cage #3 of 3",cage,70,105,9,0.418,,Alexander Metzger's table
+"(3,12)-cage",cage,126,189,17,0.427,,Alexander Metzger's table
+"C6(1,2)",circulant,6,12,0,0.002,,MacBook Pro M4 Pro
+"C7(1,2)",circulant,7,14,1,0.003,,MacBook Pro M4 Pro
+"C8(1,4)",circulant,8,12,1,0.003,,MacBook Pro M4 Pro
+"C8(2,3)",circulant,8,16,0,0.003,,MacBook Pro M4 Pro
+"C8(1,2,4)",circulant,8,20,1,0.003,,MacBook Pro M4 Pro
+"C8(1,2,3)",circulant,8,24,1,0.004,,MacBook Pro M4 Pro
+"C9(1,2)",circulant,9,18,1,0.004,,MacBook Pro M4 Pro
+"C9(1,3)",circulant,9,18,1,0.003,,MacBook Pro M4 Pro
+"C9(1,4)",circulant,9,18,1,0.004,,MacBook Pro M4 Pro
+"C9(2,4)",circulant,9,18,1,0.003,,MacBook Pro M4 Pro
+"C9(1,2,4)",circulant,9,27,1,0.004,,MacBook Pro M4 Pro
+"C10(2,5)",circulant,10,15,0,0.003,,MacBook Pro M4 Pro
+"C10(3,5)",circulant,10,15,1,0.003,,MacBook Pro M4 Pro
+"C10(4,5)",circulant,10,15,0,0.003,,MacBook Pro M4 Pro
+"C10(1,2)",circulant,10,20,0,0.003,,MacBook Pro M4 Pro
+"C10(1,2,5)",circulant,10,25,1,0.005,,Alexander Metzger's table
+"C10(2,4,5)",circulant,10,25,2,0.575,,MacBook Pro M4 Pro
+"C10(1,2,3)",circulant,10,30,1,0.004,,MacBook Pro M4 Pro
+"C10(1,2,4)",circulant,10,30,2,0.004,,MacBook Pro M4 Pro
+"C10(1,3,4)",circulant,10,30,1,0.004,,MacBook Pro M4 Pro
+"C10(2,3,4)",circulant,10,30,2,0.004,,MacBook Pro M4 Pro
+"C10(1,2,4,5)",circulant,10,35,3,0.009,,Alexander Metzger's table
+"C11(1,2)",circulant,11,22,1,0.011,,MacBook Pro M4 Pro
+"C11(1,3)",circulant,11,22,1,0.005,,MacBook Pro M4 Pro
+"C11(2,4)",circulant,11,22,1,0.011,,MacBook Pro M4 Pro
+"C11(4,5)",circulant,11,22,1,0.003,,MacBook Pro M4 Pro
+"C11(1,2,3)",circulant,11,33,1,0.003,,MacBook Pro M4 Pro
+"C11(1,2,3,4)",circulant,11,44,3,0.006,,MacBook Pro M4 Pro
+"C11(1,2,3,5)",circulant,11,44,3,0.007,,MacBook Pro M4 Pro
+"C12(1,6)",circulant,12,18,1,0.003,,MacBook Pro M4 Pro
+"C12(1,2)",circulant,12,24,0,0.003,,MacBook Pro M4 Pro
+"C12(1,4)",circulant,12,24,1,0.003,,MacBook Pro M4 Pro
+"C12(2,3)",circulant,12,24,1,0.003,,MacBook Pro M4 Pro
+"C12(1,5,6)",circulant,12,30,1,0.007,,MacBook Pro M4 Pro
+"C12(3,4,6)",circulant,12,30,2,4.516,,MacBook Pro M4 Pro
+"C12(4,5,6)",circulant,12,30,2,0.014,,MacBook Pro M4 Pro
+"C12(1,2,3)",circulant,12,36,1,0.003,,MacBook Pro M4 Pro
+"C12(1,2,5)",circulant,12,36,1,0.003,,MacBook Pro M4 Pro
+"C12(1,3,4)",circulant,12,36,1,0.004,,MacBook Pro M4 Pro
+"C12(1,3,5)",circulant,12,36,4,0.003,,MacBook Pro M4 Pro
+"C12(1,2,3,4)",circulant,12,48,4,0.010,,MacBook Pro M4 Pro
+"C12(1,2,3,5)",circulant,12,48,4,0.009,,MacBook Pro M4 Pro
+"C12(1,2,4,5)",circulant,12,48,3,0.004,,MacBook Pro M4 Pro
+"C12(2,3,4,5)",circulant,12,48,4,0.007,,MacBook Pro M4 Pro
+"C12(1,2,3,4,6)",circulant,12,54,4,0.006,,MacBook Pro M4 Pro
+"C13(1,5)",circulant,13,26,1,0.009,,MacBook Pro M4 Pro
+"C13(2,5)",circulant,13,26,1,0.003,,MacBook Pro M4 Pro
+"C13(3,4)",circulant,13,26,1,0.003,,MacBook Pro M4 Pro
+"C13(3,5)",circulant,13,26,1,0.122,,MacBook Pro M4 Pro
+"C13(4,5)",circulant,13,26,1,0.116,,MacBook Pro M4 Pro
+"C13(1,3,4)",circulant,13,39,1,0.003,,MacBook Pro M4 Pro
+"C13(1,4,5)",circulant,13,39,1,0.004,,MacBook Pro M4 Pro
+"C14(6,7)",circulant,14,21,0,0.004,,MacBook Pro M4 Pro
+"C14(1,2)",circulant,14,28,0,0.004,,MacBook Pro M4 Pro
+"C14(1,4)",circulant,14,28,1,0.003,,MacBook Pro M4 Pro
+"C14(1,5)",circulant,14,28,1,0.004,,MacBook Pro M4 Pro
+"C14(3,4)",circulant,14,28,1,0.003,,MacBook Pro M4 Pro
+"C14(1,3,7)",circulant,14,35,3,0.011,,MacBook Pro M4 Pro
+"C14(1,5,7)",circulant,14,35,3,0.014,,MacBook Pro M4 Pro
+"C14(4,5,7)",circulant,14,35,1,0.004,,MacBook Pro M4 Pro
+"C14(5,6,7)",circulant,14,35,3,0.031,,MacBook Pro M4 Pro
+"C14(1,2,3)",circulant,14,42,1,0.003,,MacBook Pro M4 Pro
+"C14(1,5,6)",circulant,14,42,1,0.003,,MacBook Pro M4 Pro
+"C14(3,5,6)",circulant,14,42,1,0.003,,MacBook Pro M4 Pro
+"C14(1,2,3,6)",circulant,14,56,4,0.013,,Alexander Metzger's table
+"C14(1,2,3,4,5,7)",circulant,14,77,7,0.031,,MacBook Pro M4 Pro
+"C15(1,4)",circulant,15,30,1,0.006,,MacBook Pro M4 Pro
+"C15(1,5)",circulant,15,30,1,0.008,,Alexander Metzger's table
+"C15(1,6)",circulant,15,30,1,0.006,,MacBook Pro M4 Pro
+"C15(2,3)",circulant,15,30,1,0.003,,MacBook Pro M4 Pro
+"C15(2,4)",circulant,15,30,1,3.301,,MacBook Pro M4 Pro
+"C15(2,5)",circulant,15,30,1,0.006,,MacBook Pro M4 Pro
+"C15(2,6)",circulant,15,30,1,0.003,,MacBook Pro M4 Pro
+"C15(3,5)",circulant,15,30,1,0.005,,MacBook Pro M4 Pro
+"C15(5,6)",circulant,15,30,1,0.004,,MacBook Pro M4 Pro
+"C15(6,7)",circulant,15,30,1,0.003,,MacBook Pro M4 Pro
+"C15(1,5,6)",circulant,15,45,1,0.005,,MacBook Pro M4 Pro
+"C15(2,3,5)",circulant,15,45,1,0.004,,MacBook Pro M4 Pro
+"C15(3,5,7)",circulant,15,45,1,0.005,,MacBook Pro M4 Pro
+"C15(4,5,6)",circulant,15,45,1,0.004,,MacBook Pro M4 Pro
+"C15(1,2,3,4,5)",circulant,15,75,6,0.010,,MacBook Pro M4 Pro
+"C15(1,2,3,4,6)",circulant,15,75,6,0.066,,MacBook Pro M4 Pro
+"C16(7,8)",circulant,16,24,1,0.005,,MacBook Pro M4 Pro
+"C16(1,2)",circulant,16,32,0,0.010,,MacBook Pro M4 Pro
+"C16(1,3)",circulant,16,32,1,0.003,,MacBook Pro M4 Pro
+"C16(1,4)",circulant,16,32,1,0.006,,MacBook Pro M4 Pro
+"C16(1,7)",circulant,16,32,1,0.005,,Alexander Metzger's table
+"C16(2,3)",circulant,16,32,1,0.004,,MacBook Pro M4 Pro
+"C16(3,4)",circulant,16,32,1,0.003,,MacBook Pro M4 Pro
+"C16(2,5,8)",circulant,16,40,4,6.111,,MacBook Pro M4 Pro
+"C16(3,5,8)",circulant,16,40,1,0.032,,MacBook Pro M4 Pro
+"C16(3,7,8)",circulant,16,40,4,0.454,,MacBook Pro M4 Pro
+"C16(1,2,7)",circulant,16,48,1,0.006,,MacBook Pro M4 Pro
+"C16(1,3,5)",circulant,16,48,5,0.006,,MacBook Pro M4 Pro
+"C16(2,5,7)",circulant,16,48,1,0.003,,MacBook Pro M4 Pro
+"C16(3,4,5)",circulant,16,48,5,0.005,,MacBook Pro M4 Pro
+"C16(3,5,7)",circulant,16,48,5,0.004,,MacBook Pro M4 Pro
+"C16(3,6,7)",circulant,16,48,1,0.004,,MacBook Pro M4 Pro
+"C16(1,2,3,4,5,8)",circulant,16,88,8,0.015,,MacBook Pro M4 Pro
+"C17(1,2)",circulant,17,34,1,94.729,,MacBook Pro M4 Pro
+"C17(3,5)",circulant,17,34,1,0.008,,MacBook Pro M4 Pro
+"C17(1,2,3)",circulant,17,51,1,0.004,,MacBook Pro M4 Pro
+"C17(1,4,6)",circulant,17,51,6,0.008,,MacBook Pro M4 Pro
+"C18(2,9)",circulant,18,27,0,0.004,,MacBook Pro M4 Pro
+"C18(1,3,9)",circulant,18,45,4,0.579,,Alexander Metzger's table
+"C18(1,5,9)",circulant,18,45,4,19.517,,MacBook Pro M4 Pro
+"C18(1,7,9)",circulant,18,45,4,0.384,,MacBook Pro M4 Pro
+"C18(2,3,9)",circulant,18,45,4,1.691,,MacBook Pro M4 Pro
+"C18(3,5,9)",circulant,18,45,4,0.605,,MacBook Pro M4 Pro
+"C18(1,2,3)",circulant,18,54,1,0.004,,MacBook Pro M4 Pro
+"C18(1,3,5,9)",circulant,18,63,8,0.342,,MacBook Pro M4 Pro
+"C18(1,5,7,9)",circulant,18,63,8,1.022,,MacBook Pro M4 Pro
+"C19(1,4,6)",circulant,19,57,6,0.248,,MacBook Pro M4 Pro
+"C20(1,10)",circulant,20,30,1,0.033,,MacBook Pro M4 Pro
+"C20(1,2)",circulant,20,40,0,0.188,,MacBook Pro M4 Pro
+"C20(1,4,10)",circulant,20,50,4,8.158,,MacBook Pro M4 Pro
+"C20(1,2,9)",circulant,20,60,1,0.006,,MacBook Pro M4 Pro
+"C20(1,3,5)",circulant,20,60,6,0.010,,Alexander Metzger's table
+"C20(1,3,7)",circulant,20,60,6,0.010,,MacBook Pro M4 Pro
+"C20(1,6,9)",circulant,20,60,6,0.009,,Alexander Metzger's table
+"C20(1,3,7,9)",circulant,20,80,11,0.012,,MacBook Pro M4 Pro
+"C21(1,7)",circulant,21,42,1,1.708,,MacBook Pro M4 Pro
+"C21(1,4,5)",circulant,21,63,1,0.011,,Alexander Metzger's table
+"C22(1,11)",circulant,22,33,1,0.318,,MacBook Pro M4 Pro
+"C22(1,2)",circulant,22,44,0,1.485,,MacBook Pro M4 Pro
+"C22(3,6)",circulant,22,44,0,2.106,,MacBook Pro M4 Pro
+"C22(1,3,11)",circulant,22,55,5,3.607,,MacBook Pro M4 Pro
+"C22(1,5,11)",circulant,22,55,5,6.183,,MacBook Pro M4 Pro
+"C22(1,7,11)",circulant,22,55,5,43.369,,MacBook Pro M4 Pro
+"C22(1,9,11)",circulant,22,55,5,0.737,,MacBook Pro M4 Pro
+"C22(2,3,11)",circulant,22,55,5,5.617,,MacBook Pro M4 Pro
+"C22(1,3,9)",circulant,22,66,7,0.241,,MacBook Pro M4 Pro
+"C22(1,5,7)",circulant,22,66,7,0.040,,MacBook Pro M4 Pro
+"C22(3,5,7)",circulant,22,66,7,0.018,,MacBook Pro M4 Pro
+"C22(1,3,5,11)",circulant,22,77,10,0.038,,MacBook Pro M4 Pro
+"C22(1,3,7,11)",circulant,22,77,10,0.036,,MacBook Pro M4 Pro
+"C22(1,3,5,9)",circulant,22,88,12,0.015,,MacBook Pro M4 Pro
+"C22(1,2,3,4,5,6,7,9,11)",circulant,22,187,22,0.120,,MacBook Pro M4 Pro
+"C23(1,5,8)",circulant,23,69,7,0.058,,MacBook Pro M4 Pro
+"C23(1,4,6,9)",circulant,23,92,13,0.045,,MacBook Pro M4 Pro
+"C24(1,12)",circulant,24,36,1,0.828,,MacBook Pro M4 Pro
+"C24(2,3,12)",circulant,24,60,5,0.013,,MacBook Pro M4 Pro
+"C24(1,5,11)",circulant,24,72,7,0.035,,MacBook Pro M4 Pro
+"C25(1,2,3)",circulant,25,75,1,0.009,,MacBook Pro M4 Pro
+"C26(4,13)",circulant,26,39,0,0.010,,MacBook Pro M4 Pro
+"C26(2,3,13)",circulant,26,65,5,3.919,,MacBook Pro M4 Pro
+"C26(1,5,8)",circulant,26,78,8,1.748,,MacBook Pro M4 Pro
+"C26(1,3,5,13)",circulant,26,91,11,0.413,,MacBook Pro M4 Pro
+"C26(1,3,5,7)",circulant,26,104,14,0.022,,MacBook Pro M4 Pro
+"C28(1,3,5,13)",circulant,28,112,15,0.037,,MacBook Pro M4 Pro
+"C30(1,11)",circulant,30,60,1,0.015,,MacBook Pro M4 Pro
+"C30(1,3,15)",circulant,30,75,6,10.676,,MacBook Pro M4 Pro
+"C30(1,5,15)",circulant,30,75,6,1.115,,MacBook Pro M4 Pro
+"C30(1,9,15)",circulant,30,75,6,20.594,,MacBook Pro M4 Pro
+"C30(1,3,5)",circulant,30,90,9,0.018,,MacBook Pro M4 Pro
+"C30(1,7,11)",circulant,30,90,9,0.853,,MacBook Pro M4 Pro
+"C31(1,5,6)",circulant,31,93,1,0.021,,Alexander Metzger's table
+"C32(1,7,9)",circulant,32,96,9,0.061,,MacBook Pro M4 Pro
+"C34(1,13,15)",circulant,34,102,10,0.201,,MacBook Pro M4 Pro
+"C34(1,3,5)",circulant,34,102,10,0.043,,MacBook Pro M4 Pro
+"C36(1,5,13)",circulant,36,108,10,0.058,,MacBook Pro M4 Pro
+K2,complete,2,1,0,,---,Alexander Metzger's table
+K3,complete,3,3,0,0.004,,Alexander Metzger's table
+K4,complete,4,6,0,0.004,,Alexander Metzger's table
+K5,complete,5,10,1,0.004,,Alexander Metzger's table
+K6,complete,6,15,1,0.004,,Alexander Metzger's table
+K7,complete,7,21,1,0.004,,Alexander Metzger's table
+K8,complete,8,28,2,0.004,,Alexander Metzger's table
+K9,complete,9,36,3,0.004,,Alexander Metzger's table
+K10,complete,10,45,4,0.004,,MacBook Pro M4 Pro
+K12,complete,12,66,6,0.008,,MacBook Pro M4 Pro
+"K2,2",complete bipartite,4,4,0,0.004,,Alexander Metzger's table
+"K2,3",complete bipartite,5,6,0,0.003,,MacBook Pro M4 Pro
+"K2,4",complete bipartite,6,8,0,0.003,,MacBook Pro M4 Pro
+"K3,3",complete bipartite,6,9,1,0.004,,Alexander Metzger's table
+"K2,5",complete bipartite,7,10,0,0.003,,MacBook Pro M4 Pro
+"K3,4",complete bipartite,7,12,1,0.003,,MacBook Pro M4 Pro
+"K2,6",complete bipartite,8,12,0,0.004,,MacBook Pro M4 Pro
+"K3,5",complete bipartite,8,15,1,0.003,,MacBook Pro M4 Pro
+"K4,4",complete bipartite,8,16,1,0.004,,Alexander Metzger's table
+"K2,7",complete bipartite,9,14,0,0.003,,MacBook Pro M4 Pro
+"K3,6",complete bipartite,9,18,1,0.003,,MacBook Pro M4 Pro
+"K4,5",complete bipartite,9,20,2,0.005,,MacBook Pro M4 Pro
+"K2,8",complete bipartite,10,16,0,0.004,,MacBook Pro M4 Pro
+"K3,7",complete bipartite,10,21,2,0.004,,MacBook Pro M4 Pro
+"K4,6",complete bipartite,10,24,2,0.004,,MacBook Pro M4 Pro
+"K5,5",complete bipartite,10,25,3,0.008,,Alexander Metzger's table
+"K3,8",complete bipartite,11,24,2,0.004,,MacBook Pro M4 Pro
+"K4,7",complete bipartite,11,28,3,0.007,,MacBook Pro M4 Pro
+"K5,6",complete bipartite,11,30,3,0.003,,MacBook Pro M4 Pro
+"K4,8",complete bipartite,12,32,3,0.004,,MacBook Pro M4 Pro
+"K5,7",complete bipartite,12,35,4,0.051,,MacBook Pro M4 Pro
+"K6,6",complete bipartite,12,36,4,0.005,,Alexander Metzger's table
+"K5,8",complete bipartite,13,40,5,0.015,,MacBook Pro M4 Pro
+"K6,7",complete bipartite,13,42,5,0.005,,MacBook Pro M4 Pro
+"K5,9",complete bipartite,14,45,6,0.027,,MacBook Pro M4 Pro
+"K6,8",complete bipartite,14,48,6,0.004,,MacBook Pro M4 Pro
+"K7,7",complete bipartite,14,49,7,0.076,,MacBook Pro M4 Pro
+"K7,8",complete bipartite,15,56,8,0.082,,MacBook Pro M4 Pro
+"K8,8",complete bipartite,16,64,9,0.012,,MacBook Pro M4 Pro
+"K8,9",complete bipartite,17,72,11,0.364,,MacBook Pro M4 Pro
+"K9,9",complete bipartite,18,81,13,1.107,,MacBook Pro M4 Pro
+"K7,12",complete bipartite,19,84,13,0.756,,MacBook Pro M4 Pro
+K5 - C5,complete minus a Hamiltonian cycle,5,5,0,0.004,,MacBook Pro M4 Pro
+K6 - C6,complete minus a Hamiltonian cycle,6,9,0,0.003,,MacBook Pro M4 Pro
+K7 - C7,complete minus a Hamiltonian cycle,7,14,1,0.003,,MacBook Pro M4 Pro
+K8 - C8,complete minus a Hamiltonian cycle,8,20,1,0.003,,MacBook Pro M4 Pro
+K9 - C9,complete minus a Hamiltonian cycle,9,27,1,0.004,,MacBook Pro M4 Pro
+K10 - C10,complete minus a Hamiltonian cycle,10,35,3,0.007,,MacBook Pro M4 Pro
+K11 - C11,complete minus a Hamiltonian cycle,11,44,3,0.005,,MacBook Pro M4 Pro
+K12 - C12,complete minus a Hamiltonian cycle,12,54,4,0.004,,MacBook Pro M4 Pro
+K13 - C13,complete minus a Hamiltonian cycle,13,65,6,0.006,,MacBook Pro M4 Pro
+K14 - C14,complete minus a Hamiltonian cycle,14,77,7,0.017,,MacBook Pro M4 Pro
+K15 - C15,complete minus a Hamiltonian cycle,15,90,9,0.013,,MacBook Pro M4 Pro
+K16 - C16,complete minus a Hamiltonian cycle,16,104,11,0.030,,MacBook Pro M4 Pro
+K17 - C17,complete minus a Hamiltonian cycle,17,119,13,0.068,,MacBook Pro M4 Pro
+K18 - C18,complete minus a Hamiltonian cycle,18,135,15,0.029,,MacBook Pro M4 Pro
+K19 - C19,complete minus a Hamiltonian cycle,19,152,17,0.115,,MacBook Pro M4 Pro
+K20 - C20,complete minus a Hamiltonian cycle,20,170,20,0.072,,MacBook Pro M4 Pro
+K21 - C21,complete minus a Hamiltonian cycle,21,189,22,0.028,,MacBook Pro M4 Pro
+K22 - C22,complete minus a Hamiltonian cycle,22,209,25,0.424,,MacBook Pro M4 Pro
+K23 - C23,complete minus a Hamiltonian cycle,23,230,28,0.560,,MacBook Pro M4 Pro
+K24 - C24,complete minus a Hamiltonian cycle,24,252,31,0.362,,MacBook Pro M4 Pro
+K25 - C25,complete minus a Hamiltonian cycle,25,275,35,1.953,,MacBook Pro M4 Pro
+K27 - C27,complete minus a Hamiltonian cycle,27,324,42,3.970,,MacBook Pro M4 Pro
+K28 - C28,complete minus a Hamiltonian cycle,28,350,46,1.973,,MacBook Pro M4 Pro
+"K1,2,2,2",complete multipartite,7,18,1,0.002,,MacBook Pro M4 Pro
+"K1,1,1,2,2",complete multipartite,7,19,1,0.003,,MacBook Pro M4 Pro
+"K1,1,1,1,4",complete multipartite,8,22,1,0.003,,MacBook Pro M4 Pro
+"K1,1,3,3",complete multipartite,8,22,1,0.004,,MacBook Pro M4 Pro
+"K2,2,2,2",complete multipartite,8,24,1,0.004,,Alexander Metzger's table
+"K1,1,1,1,1,3",complete multipartite,8,25,2,0.004,,MacBook Pro M4 Pro
+"K1,1,1,1,2,2",complete multipartite,8,26,2,0.004,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,2",complete multipartite,8,27,2,0.008,,MacBook Pro M4 Pro
+"K1,1,1,6",complete multipartite,9,21,1,0.003,,MacBook Pro M4 Pro
+"K1,1,2,5",complete multipartite,9,25,2,0.007,,MacBook Pro M4 Pro
+"K1,1,1,1,5",complete multipartite,9,26,2,0.005,,MacBook Pro M4 Pro
+"K1,2,2,4",complete multipartite,9,28,2,0.009,,MacBook Pro M4 Pro
+"K1,2,3,3",complete multipartite,9,29,2,0.003,,MacBook Pro M4 Pro
+"K1,1,1,1,1,4",complete multipartite,9,30,2,0.005,,MacBook Pro M4 Pro
+"K1,1,1,3,3",complete multipartite,9,30,2,0.003,,MacBook Pro M4 Pro
+"K2,2,2,3",complete multipartite,9,30,2,0.005,,MacBook Pro M4 Pro
+"K1,1,2,2,3",complete multipartite,9,31,2,0.005,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,3",complete multipartite,9,33,3,0.018,,MacBook Pro M4 Pro
+"K1,1,1,7",complete multipartite,10,24,2,12.572,,MacBook Pro M4 Pro
+"K1,1,2,6",complete multipartite,10,29,2,0.003,,MacBook Pro M4 Pro
+"K1,1,1,1,6",complete multipartite,10,30,2,0.003,,MacBook Pro M4 Pro
+"K1,1,3,5",complete multipartite,10,32,3,1.736,,MacBook Pro M4 Pro
+"K1,1,4,4",complete multipartite,10,33,3,0.157,,MacBook Pro M4 Pro
+"K1,1,1,1,1,5",complete multipartite,10,35,3,0.791,,MacBook Pro M4 Pro
+"K1,2,3,4",complete multipartite,10,35,3,0.038,,MacBook Pro M4 Pro
+"K1,3,3,3",complete multipartite,10,36,3,0.007,,MacBook Pro M4 Pro
+"K2,2,2,4",complete multipartite,10,36,3,0.004,,MacBook Pro M4 Pro
+"K2,2,3,3",complete multipartite,10,37,3,0.006,,MacBook Pro M4 Pro
+"K1,1,2,3,3",complete multipartite,10,38,3,0.004,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,4",complete multipartite,10,39,3,0.003,,MacBook Pro M4 Pro
+"K1,2,2,2,3",complete multipartite,10,39,3,0.005,,MacBook Pro M4 Pro
+"K2,2,2,2,2",complete multipartite,10,40,3,0.006,,Alexander Metzger's table
+"K1,1,1,1,1,1,1,3",complete multipartite,10,42,3,0.004,,MacBook Pro M4 Pro
+"K1,1,1,1,2,2,2",complete multipartite,10,42,3,0.008,,MacBook Pro M4 Pro
+"K1,1,3,6",complete multipartite,11,37,3,0.017,,MacBook Pro M4 Pro
+"K1,1,4,5",complete multipartite,11,39,3,4.027,,MacBook Pro M4 Pro
+"K1,1,1,1,1,6",complete multipartite,11,40,3,0.008,,MacBook Pro M4 Pro
+"K1,2,3,5",complete multipartite,11,41,3,0.006,,MacBook Pro M4 Pro
+"K1,1,1,3,5",complete multipartite,11,42,4,8.105,,MacBook Pro M4 Pro
+"K1,2,4,4",complete multipartite,11,42,3,0.036,,MacBook Pro M4 Pro
+"K2,2,2,5",complete multipartite,11,42,3,0.011,,MacBook Pro M4 Pro
+"K1,1,2,2,5",complete multipartite,11,43,3,0.013,,MacBook Pro M4 Pro
+"K1,3,3,4",complete multipartite,11,43,3,0.004,,MacBook Pro M4 Pro
+"K2,2,3,4",complete multipartite,11,44,3,0.003,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,5",complete multipartite,11,45,4,0.145,,MacBook Pro M4 Pro
+"K2,3,3,3",complete multipartite,11,45,3,0.003,,MacBook Pro M4 Pro
+"K1,1,3,3,3",complete multipartite,11,46,4,0.003,,MacBook Pro M4 Pro
+"K1,2,2,3,3",complete multipartite,11,47,4,0.004,,MacBook Pro M4 Pro
+"K1,1,1,2,3,3",complete multipartite,11,48,4,0.004,,MacBook Pro M4 Pro
+"K2,2,2,2,3",complete multipartite,11,48,4,0.005,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,1,4",complete multipartite,11,49,4,0.008,,MacBook Pro M4 Pro
+"K1,1,1,1,1,3,3",complete multipartite,11,49,4,0.005,,MacBook Pro M4 Pro
+"K1,1,1,2,2,2,2",complete multipartite,11,51,4,0.005,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,1,1,3",complete multipartite,11,52,5,0.006,,MacBook Pro M4 Pro
+"K1,1,1,1,1,7",complete multipartite,12,45,4,32.261,,MacBook Pro M4 Pro
+"K2,2,2,6",complete multipartite,12,48,4,23.704,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,6",complete multipartite,12,51,4,0.020,,MacBook Pro M4 Pro
+"K1,3,4,4",complete multipartite,12,51,4,0.004,,MacBook Pro M4 Pro
+"K2,2,4,4",complete multipartite,12,52,4,0.056,,MacBook Pro M4 Pro
+"K1,1,2,4,4",complete multipartite,12,53,5,0.665,,MacBook Pro M4 Pro
+"K2,3,3,4",complete multipartite,12,53,4,0.691,,MacBook Pro M4 Pro
+"K3,3,3,3",complete multipartite,12,54,5,0.933,,MacBook Pro M4 Pro
+"K1,2,2,3,4",complete multipartite,12,55,5,0.005,,MacBook Pro M4 Pro
+"K1,2,3,3,3",complete multipartite,12,56,5,0.004,,MacBook Pro M4 Pro
+"K2,2,2,2,4",complete multipartite,12,56,5,0.008,,MacBook Pro M4 Pro
+"K2,2,2,3,3",complete multipartite,12,57,5,0.005,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,1,1,4",complete multipartite,12,60,5,0.021,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,3,3",complete multipartite,12,60,5,0.008,,MacBook Pro M4 Pro
+"K2,2,2,2,2,2",complete multipartite,12,60,5,0.004,,MacBook Pro M4 Pro
+"K1,1,1,1,1,2,2,3",complete multipartite,12,61,6,0.006,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,1,1,1,3",complete multipartite,12,63,6,0.008,,MacBook Pro M4 Pro
+"K1,4,4,4",complete multipartite,13,60,5,0.005,,MacBook Pro M4 Pro
+"K3,3,3,4",complete multipartite,13,63,5,0.020,,MacBook Pro M4 Pro
+"K2,2,2,2,5",complete multipartite,13,64,6,0.007,,MacBook Pro M4 Pro
+"K1,3,3,3,3",complete multipartite,13,66,6,0.006,,MacBook Pro M4 Pro
+"K2,2,2,3,4",complete multipartite,13,66,6,0.009,,MacBook Pro M4 Pro
+"K2,2,3,3,3",complete multipartite,13,67,6,0.006,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,1,1,5",complete multipartite,13,68,6,0.024,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,1,1,1,4",complete multipartite,13,72,7,0.014,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,1,1,1,1,3",complete multipartite,13,75,7,0.118,,MacBook Pro M4 Pro
+"K2,2,2,2,6",complete multipartite,14,72,6,0.005,,MacBook Pro M4 Pro
+"K2,4,4,4",complete multipartite,14,72,6,0.040,,MacBook Pro M4 Pro
+"K3,3,4,4",complete multipartite,14,73,7,0.133,,MacBook Pro M4 Pro
+"K2,2,3,3,4",complete multipartite,14,77,7,0.015,,MacBook Pro M4 Pro
+"K2,3,3,3,3",complete multipartite,14,78,7,0.015,,MacBook Pro M4 Pro
+"K2,2,2,2,2,4",complete multipartite,14,80,8,0.013,,MacBook Pro M4 Pro
+"K2,2,2,2,2,2,2",complete multipartite,14,84,8,0.012,,MacBook Pro M4 Pro
+"K1,1,1,1,1,1,1,1,1,1,4",complete multipartite,14,85,9,0.013,,MacBook Pro M4 Pro
+"K1,4,5,5",complete multipartite,15,79,7,0.221,,MacBook Pro M4 Pro
+"K2,3,5,5",complete multipartite,15,81,8,3.677,,MacBook Pro M4 Pro
+"K1,1,3,5,5",complete multipartite,15,82,8,0.023,,MacBook Pro M4 Pro
+"K3,4,4,4",complete multipartite,15,84,8,0.093,,MacBook Pro M4 Pro
+"K3,3,3,3,3",complete multipartite,15,90,9,0.015,,MacBook Pro M4 Pro
+"K4,4,4,4",complete multipartite,16,96,9,0.097,,MacBook Pro M4 Pro
+"K3,3,3,3,4",complete multipartite,16,102,10,0.242,,MacBook Pro M4 Pro
+"K2,2,2,2,2,2,2,2",complete multipartite,16,112,12,0.040,,MacBook Pro M4 Pro
+"K4,4,5,5",complete multipartite,18,121,13,2.587,,MacBook Pro M4 Pro
+"K3,3,3,3,3,3",complete multipartite,18,135,15,0.267,,MacBook Pro M4 Pro
+"K2,2,2,2,2,2,2,2,2",complete multipartite,18,144,16,0.343,,MacBook Pro M4 Pro
+"K5,5,5,5",complete multipartite,20,150,16,1.086,,MacBook Pro M4 Pro
+"K4,4,4,4,4",complete multipartite,20,160,18,0.180,,MacBook Pro M4 Pro
+"K4,4,4,4,5",complete multipartite,21,176,20,2.379,,MacBook Pro M4 Pro
+"K3,3,3,3,3,3,3",complete multipartite,21,189,22,0.568,,MacBook Pro M4 Pro
+"K2,2,2,2,2,2,2,2,2,2,2",complete multipartite,22,220,27,0.094,,MacBook Pro M4 Pro
+"K2,2,2,2,2,2,2,2,2,2,3",complete multipartite,23,240,30,0.459,,MacBook Pro M4 Pro
+"K4,4,4,4,4,4",complete multipartite,24,240,29,27.952,,MacBook Pro M4 Pro
+"K3,3,3,3,3,3,3,3",complete multipartite,24,252,31,0.048,,MacBook Pro M4 Pro
+"K5,5,5,5,5",complete multipartite,25,250,31,41.827,,MacBook Pro M4 Pro
+K3 x K2,complete prism,6,9,0,0.004,,MacBook Pro M4 Pro
+K4 x K2,complete prism,8,16,1,0.004,,MacBook Pro M4 Pro
+K5 x K2,complete prism,10,25,2,0.209,,MacBook Pro M4 Pro
+K6 x K2,complete prism,12,36,2,0.004,,MacBook Pro M4 Pro
+K8 x K2,complete prism,16,64,5,0.022,,MacBook Pro M4 Pro
+"K1,1,2",complete tripartite,4,5,0,0.003,,MacBook Pro M4 Pro
+"K1,1,3",complete tripartite,5,7,0,0.003,,MacBook Pro M4 Pro
+"K1,2,2",complete tripartite,5,8,0,0.004,,MacBook Pro M4 Pro
+"K1,1,4",complete tripartite,6,9,0,0.003,,MacBook Pro M4 Pro
+"K1,2,3",complete tripartite,6,11,1,0.003,,MacBook Pro M4 Pro
+"K2,2,2",complete tripartite,6,12,0,0.004,,Alexander Metzger's table
+"K1,1,5",complete tripartite,7,11,0,0.003,,MacBook Pro M4 Pro
+"K1,2,4",complete tripartite,7,14,1,0.003,,MacBook Pro M4 Pro
+"K1,3,3",complete tripartite,7,15,1,0.002,,MacBook Pro M4 Pro
+"K2,2,3",complete tripartite,7,16,1,0.004,,MacBook Pro M4 Pro
+"K1,1,6",complete tripartite,8,13,0,0.003,,MacBook Pro M4 Pro
+"K1,2,5",complete tripartite,8,17,1,0.004,,MacBook Pro M4 Pro
+"K1,3,4",complete tripartite,8,19,1,0.003,,MacBook Pro M4 Pro
+"K2,2,4",complete tripartite,8,20,1,0.003,,MacBook Pro M4 Pro
+"K2,3,3",complete tripartite,8,21,1,0.004,,MacBook Pro M4 Pro
+"K1,2,6",complete tripartite,9,20,1,0.004,,MacBook Pro M4 Pro
+"K1,3,5",complete tripartite,9,23,2,0.045,,MacBook Pro M4 Pro
+"K1,4,4",complete tripartite,9,24,2,0.011,,MacBook Pro M4 Pro
+"K2,2,5",complete tripartite,9,24,2,0.044,,MacBook Pro M4 Pro
+"K2,3,4",complete tripartite,9,26,2,0.004,,MacBook Pro M4 Pro
+"K3,3,3",complete tripartite,9,27,1,0.003,,MacBook Pro M4 Pro
+"K1,3,6",complete tripartite,10,27,2,1.086,,MacBook Pro M4 Pro
+"K2,2,6",complete tripartite,10,28,2,0.020,,MacBook Pro M4 Pro
+"K2,3,5",complete tripartite,10,31,3,23.278,,MacBook Pro M4 Pro
+"K2,4,4",complete tripartite,10,32,2,0.079,,MacBook Pro M4 Pro
+"K3,3,4",complete tripartite,10,33,2,0.005,,MacBook Pro M4 Pro
+"K1,1,9",complete tripartite,11,19,0,0.003,,MacBook Pro M4 Pro
+"K2,4,5",complete tripartite,11,38,3,1.218,,MacBook Pro M4 Pro
+"K3,3,5",complete tripartite,11,39,3,0.917,,MacBook Pro M4 Pro
+"K3,4,4",complete tripartite,11,40,3,0.005,,MacBook Pro M4 Pro
+"K3,4,5",complete tripartite,12,47,4,0.009,,MacBook Pro M4 Pro
+"K4,4,4",complete tripartite,12,48,3,0.005,,MacBook Pro M4 Pro
+"K3,5,5",complete tripartite,13,55,5,1.419,,MacBook Pro M4 Pro
+"K4,4,5",complete tripartite,13,56,5,0.518,,MacBook Pro M4 Pro
+"K4,5,5",complete tripartite,14,65,6,1.497,,MacBook Pro M4 Pro
+"K5,5,5",complete tripartite,15,75,6,0.016,,MacBook Pro M4 Pro
+"K6,6,6",complete tripartite,18,108,10,0.012,,MacBook Pro M4 Pro
+"K7,7,7",complete tripartite,21,147,15,2.854,,MacBook Pro M4 Pro
+"K8,8,8",complete tripartite,24,192,21,6.616,,MacBook Pro M4 Pro
+"K9,9,9",complete tripartite,27,243,28,51.496,,MacBook Pro M4 Pro
+Crown(3),crown,6,6,0,0.002,,MacBook Pro M4 Pro
+Crown(4),crown,8,12,0,0.004,,MacBook Pro M4 Pro
+Crown(5),crown,10,20,1,0.003,,MacBook Pro M4 Pro
+Crown(6),crown,12,30,3,0.007,,MacBook Pro M4 Pro
+Crown(7),crown,14,42,5,0.018,,MacBook Pro M4 Pro
+Crown(8),crown,16,56,7,0.006,,MacBook Pro M4 Pro
+Crown(9),crown,18,72,10,0.008,,MacBook Pro M4 Pro
+Crown(10),crown,20,90,14,1.064,,MacBook Pro M4 Pro
+Crown(11),crown,22,110,18,3.055,,MacBook Pro M4 Pro
+Crown(12),crown,24,132,22,0.028,,MacBook Pro M4 Pro
+Crown(13),crown,26,156,27,57.804,,MacBook Pro M4 Pro
+Crown(14),crown,28,182,33,38.705,,MacBook Pro M4 Pro
+Cyclotomic graph on Z16,cyclotomic,16,40,4,0.117,,Alexander Metzger's table
+Cyclotomic graph on Z19,cyclotomic,19,57,1,0.009,,Alexander Metzger's table
+"Incidence graph of a (11,5,2) difference set",difference set incidence,22,55,5,0.914,,Alexander Metzger's table
+"Incidence graph of a (11,6,3) difference set",difference set incidence,22,66,7,0.998,,MacBook Pro M4 Pro
+"GP(3,1)",generalized Petersen,6,9,0,0.003,,MacBook Pro M4 Pro
+"GP(4,1)",generalized Petersen,8,12,0,0.004,,MacBook Pro M4 Pro
+"GP(5,1)",generalized Petersen,10,15,0,0.004,,MacBook Pro M4 Pro
+"GP(5,2)",generalized Petersen,10,15,1,0.004,,MacBook Pro M4 Pro
+"GP(6,1)",generalized Petersen,12,18,0,0.003,,MacBook Pro M4 Pro
+"GP(6,2)",generalized Petersen,12,18,0,0.003,,MacBook Pro M4 Pro
+"GP(7,1)",generalized Petersen,14,21,0,0.003,,MacBook Pro M4 Pro
+"GP(7,2)",generalized Petersen,14,21,1,0.004,,MacBook Pro M4 Pro
+"GP(7,3)",generalized Petersen,14,21,1,0.005,,MacBook Pro M4 Pro
+"GP(8,1)",generalized Petersen,16,24,0,0.004,,MacBook Pro M4 Pro
+"GP(8,2)",generalized Petersen,16,24,0,0.003,,MacBook Pro M4 Pro
+"GP(8,3)",generalized Petersen,16,24,1,0.004,,MacBook Pro M4 Pro
+"GP(9,1)",generalized Petersen,18,27,0,0.006,,MacBook Pro M4 Pro
+"GP(9,2)",generalized Petersen,18,27,1,0.004,,MacBook Pro M4 Pro
+"GP(9,3)",generalized Petersen,18,27,1,0.008,,MacBook Pro M4 Pro
+"GP(9,4)",generalized Petersen,18,27,1,0.005,,MacBook Pro M4 Pro
+"GP(10,1)",generalized Petersen,20,30,0,0.005,,MacBook Pro M4 Pro
+"GP(10,2)",generalized Petersen,20,30,0,0.004,,MacBook Pro M4 Pro
+"GP(10,3)",generalized Petersen,20,30,2,0.005,,MacBook Pro M4 Pro
+"GP(10,4)",generalized Petersen,20,30,2,0.005,,MacBook Pro M4 Pro
+"GP(11,1)",generalized Petersen,22,33,0,0.006,,MacBook Pro M4 Pro
+"GP(11,2)",generalized Petersen,22,33,1,0.006,,MacBook Pro M4 Pro
+"GP(11,3)",generalized Petersen,22,33,2,0.005,,MacBook Pro M4 Pro
+"GP(11,4)",generalized Petersen,22,33,2,0.005,,MacBook Pro M4 Pro
+"GP(11,5)",generalized Petersen,22,33,1,0.007,,MacBook Pro M4 Pro
+"GP(12,1)",generalized Petersen,24,36,0,0.007,,MacBook Pro M4 Pro
+"GP(12,2)",generalized Petersen,24,36,0,0.003,,MacBook Pro M4 Pro
+"GP(12,3)",generalized Petersen,24,36,2,0.600,,MacBook Pro M4 Pro
+"GP(12,4)",generalized Petersen,24,36,1,0.022,,MacBook Pro M4 Pro
+"GP(12,5)",generalized Petersen,24,36,1,0.006,,MacBook Pro M4 Pro
+"GP(13,1)",generalized Petersen,26,39,0,0.012,,MacBook Pro M4 Pro
+"GP(13,2)",generalized Petersen,26,39,1,0.009,,MacBook Pro M4 Pro
+"GP(13,3)",generalized Petersen,26,39,3,0.425,,MacBook Pro M4 Pro
+"GP(13,4)",generalized Petersen,26,39,3,0.433,,MacBook Pro M4 Pro
+"GP(13,5)",generalized Petersen,26,39,3,0.015,,MacBook Pro M4 Pro
+"GP(13,6)",generalized Petersen,26,39,1,0.009,,MacBook Pro M4 Pro
+"GP(14,1)",generalized Petersen,28,42,0,0.015,,MacBook Pro M4 Pro
+"GP(14,2)",generalized Petersen,28,42,0,0.005,,MacBook Pro M4 Pro
+"GP(14,3)",generalized Petersen,28,42,3,1.054,,MacBook Pro M4 Pro
+"GP(14,4)",generalized Petersen,28,42,3,0.007,,MacBook Pro M4 Pro
+"GP(14,5)",generalized Petersen,28,42,3,1.119,,MacBook Pro M4 Pro
+"GP(14,6)",generalized Petersen,28,42,2,0.011,,MacBook Pro M4 Pro
+"GP(15,1)",generalized Petersen,30,45,0,0.025,,MacBook Pro M4 Pro
+"GP(15,2)",generalized Petersen,30,45,1,0.014,,MacBook Pro M4 Pro
+"GP(15,4)",generalized Petersen,30,45,3,0.019,,MacBook Pro M4 Pro
+"GP(15,6)",generalized Petersen,30,45,3,1.164,,MacBook Pro M4 Pro
+"GP(15,7)",generalized Petersen,30,45,1,0.015,,MacBook Pro M4 Pro
+"GP(16,1)",generalized Petersen,32,48,0,0.041,,MacBook Pro M4 Pro
+"GP(16,2)",generalized Petersen,32,48,0,0.006,,MacBook Pro M4 Pro
+"GP(16,3)",generalized Petersen,32,48,3,1.381,,MacBook Pro M4 Pro
+"GP(16,4)",generalized Petersen,32,48,2,0.228,,MacBook Pro M4 Pro
+"GP(16,5)",generalized Petersen,32,48,3,1.432,,MacBook Pro M4 Pro
+"GP(16,6)",generalized Petersen,32,48,4,2.347,,MacBook Pro M4 Pro
+"GP(16,7)",generalized Petersen,32,48,1,0.009,,MacBook Pro M4 Pro
+"GP(17,2)",generalized Petersen,34,51,1,0.022,,MacBook Pro M4 Pro
+"GP(17,3)",generalized Petersen,34,51,3,0.683,,MacBook Pro M4 Pro
+"GP(17,4)",generalized Petersen,34,51,4,1.153,,MacBook Pro M4 Pro
+"GP(18,3)",generalized Petersen,36,54,3,1.860,,MacBook Pro M4 Pro
+"GP(18,8)",generalized Petersen,36,54,2,0.010,,MacBook Pro M4 Pro
+"GP(19,9)",generalized Petersen,38,57,1,0.036,,MacBook Pro M4 Pro
+"GP(20,4)",generalized Petersen,40,60,3,2.483,,MacBook Pro M4 Pro
+"GP(20,6)",generalized Petersen,40,60,4,0.056,,MacBook Pro M4 Pro
+"GP(20,9)",generalized Petersen,40,60,1,0.016,,MacBook Pro M4 Pro
+"GP(21,4)",generalized Petersen,42,63,4,0.021,,MacBook Pro M4 Pro
+"GP(22,10)",generalized Petersen,44,66,2,0.012,,MacBook Pro M4 Pro
+"GP(23,2)",generalized Petersen,46,69,1,0.312,,MacBook Pro M4 Pro
+"GP(24,11)",generalized Petersen,48,72,1,0.030,,MacBook Pro M4 Pro
+"GP(24,4)",generalized Petersen,48,72,3,0.016,,MacBook Pro M4 Pro
+"GP(24,5)",generalized Petersen,48,72,4,0.036,,MacBook Pro M4 Pro
+"GP(25,12)",generalized Petersen,50,75,1,1.438,,MacBook Pro M4 Pro
+"GP(25,2)",generalized Petersen,50,75,1,1.213,,MacBook Pro M4 Pro
+"GP(26,12)",generalized Petersen,52,78,2,0.018,,MacBook Pro M4 Pro
+"GP(26,5)",generalized Petersen,52,78,6,64.593,,MacBook Pro M4 Pro
+"GP(27,2)",generalized Petersen,54,81,1,17.214,,MacBook Pro M4 Pro
+"GP(28,13)",generalized Petersen,56,84,1,0.048,,MacBook Pro M4 Pro
+"GP(30,14)",generalized Petersen,60,90,2,0.029,,MacBook Pro M4 Pro
+"GP(34,16)",generalized Petersen,68,102,2,0.044,,MacBook Pro M4 Pro
+"GP(40,2)",generalized Petersen,80,120,0,1.222,,MacBook Pro M4 Pro
+"GP(50,24)",generalized Petersen,100,150,2,0.163,,MacBook Pro M4 Pro
+Q2,hypercube,4,4,0,0.004,,MacBook Pro M4 Pro
+Q3,hypercube,8,12,0,0.003,,MacBook Pro M4 Pro
+Q4,hypercube,16,32,1,0.005,,MacBook Pro M4 Pro
+Q5,hypercube,32,80,5,0.018,,MacBook Pro M4 Pro
+Q6,hypercube,64,192,17,0.107,,MacBook Pro M4 Pro
+Q7,hypercube,128,448,49,0.014,,MacBook Pro M4 Pro
+Q8,hypercube,256,1024,129,1.812,,MacBook Pro M4 Pro
+"Fan (3, 6)",other,9,23,1,0.004,,Alexander Metzger's table
+Klein bottle triangulation (9 vertices),other,9,27,2,0.005,,Alexander Metzger's table
+Complement of the Herschel graph,other,11,37,2,0.004,,Alexander Metzger's table
+Triangle-replaced Coxeter graph,other,84,126,3,,hours,Alexander Metzger's table
+K2 x K2,rook,4,4,0,0.003,,MacBook Pro M4 Pro
+K2 x K3,rook,6,9,0,0.003,,MacBook Pro M4 Pro
+K2 x K4,rook,8,16,1,0.003,,MacBook Pro M4 Pro
+K3 x K3,rook,9,18,1,0.004,,MacBook Pro M4 Pro
+K2 x K5,rook,10,25,2,0.487,,MacBook Pro M4 Pro
+K3 x K4,rook,12,30,2,3.992,,MacBook Pro M4 Pro
+K3 x K6,rook,18,63,4,8.776,,MacBook Pro M4 Pro
+C3 x C3,torus grid,9,18,1,0.004,,MacBook Pro M4 Pro
+C3 x C4,torus grid,12,24,1,0.003,,MacBook Pro M4 Pro
+C3 x C5,torus grid,15,30,1,0.004,,MacBook Pro M4 Pro
+C4 x C4,torus grid,16,32,1,0.004,,MacBook Pro M4 Pro
+C3 x C6,torus grid,18,36,1,0.033,,MacBook Pro M4 Pro
+C4 x C5,torus grid,20,40,1,0.004,,MacBook Pro M4 Pro
+C3 x C7,torus grid,21,42,1,1.882,,MacBook Pro M4 Pro
+C4 x C6,torus grid,24,48,1,0.012,,MacBook Pro M4 Pro
+C5 x C5,torus grid,25,50,1,0.007,,MacBook Pro M4 Pro
+C4 x C7,torus grid,28,56,1,0.007,,MacBook Pro M4 Pro
+C5 x C6,torus grid,30,60,1,0.010,,MacBook Pro M4 Pro
+C5 x C7,torus grid,35,70,1,0.015,,MacBook Pro M4 Pro
+C6 x C6,torus grid,36,72,1,0.021,,MacBook Pro M4 Pro
+C6 x C7,torus grid,42,84,1,0.023,,MacBook Pro M4 Pro
