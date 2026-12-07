@@ -294,7 +294,7 @@ head -n 1 G4/page.out  <span class="c"># Solution with 32 cycles (genus 4) found
 
         <h2 class="col" id="reproducing">Reproducing the supplement</h2>
         <div class="col">
-          <p>Run these commands in the folder of the supplement repository. The faces and the polyhedrality check use the <a href="https://github.com/austinulrigg/genus/tree/polyhedral-check" target="_blank" rel="noopener"><code>polyhedral-check</code> branch</a> of PAGE, which adds <code>output_format="faces"</code> and <code>is_polyhedral</code> to PAGE’s Python package. With <code>algorithm="none"</code>, PAGE uses the rotation system as given.</p>
+          <p>Run these commands in the folder of the supplement repository. The polyhedrality check uses the <a href="https://github.com/austinulrigg/genus/tree/polyhedral-check" target="_blank" rel="noopener"><code>polyhedral-check</code> branch</a> of PAGE, which adds <code>is_polyhedral</code> to PAGE’s Python package. With <code>algorithm="none"</code>, PAGE uses the rotation system as given.</p>
         </div>
 <pre class="code">pip install "git+https://github.com/austinulrigg/genus@polyhedral-check"</pre>
 <pre class="code">import graph_genus as gg
