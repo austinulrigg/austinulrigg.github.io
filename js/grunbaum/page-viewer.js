@@ -1,0 +1,428 @@
+// SPDX-FileCopyrightText: 2026 Alexander Metzger
+// SPDX-License-Identifier: GPL-2.0-only
+
+// The 3D viewer of PAGE's web app, from app/static/script.js in
+// https://github.com/SanderGi/Genus at commit bfaf13e. The functions below are
+// copied unchanged, except that the scene background is the page's color
+// (#f9f7f3 instead of #f7f7f4) and that the camera starts closer in a wide
+// view, so the surface fills about three quarters of its width. The
+// OrbitControls import path also differs, and the last line exports
+// renderModel. Changed by Austin Ulrigg, December 2026.
+
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+let activeViewer = null;
+
+function parseObj(objText) {
+  const vertices = [[0, 0, 0]];
+  const uvs = [[0, 0]];
+  const positions = [];
+  const texcoords = [];
+  const indices = [];
+  const graphLines = [];
+  const graphPoints = [];
+  const graphPointLabels = new Map();
+  const cornerIndices = new Map();
+
+  const addCorner = (token) => {
+    const [vertexToken, textureToken] = token.split("/");
+    const vertexIndex = parseInt(vertexToken, 10);
+    const textureIndex = textureToken ? parseInt(textureToken, 10) : 0;
+    const key = `${vertexIndex}/${textureIndex}`;
+    let index = cornerIndices.get(key);
+    if (index !== undefined) return index;
+
+    const vertex = vertices[vertexIndex];
+    const uv = uvs[textureIndex] || [0, 0];
+    index = positions.length / 3;
+    positions.push(vertex[0], vertex[1], vertex[2]);
+    texcoords.push(uv[0], uv[1]);
+    cornerIndices.set(key, index);
+    return index;
+  };
+
+  for (const rawLine of objText.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (line.startsWith("# graph_vertex_label ")) {
+      const parts = line.split(/\s+/);
+      const vertexIndex = parseInt(parts[2], 10);
+      const label = parts[3];
+      const labelPosition =
+        parts.length >= 7 ? parts.slice(4, 7).map(Number) : null;
+      if (!Number.isNaN(vertexIndex) && label) {
+        graphPointLabels.set(vertexIndex, {
+          label,
+          labelPosition:
+            labelPosition && labelPosition.every(Number.isFinite)
+              ? labelPosition
+              : null,
+        });
+      }
+      continue;
+    }
+    if (line === "" || line.startsWith("#")) continue;
+    const parts = line.split(/\s+/);
+
+    if (parts[0] === "v") {
+      vertices.push(parts.slice(1, 4).map(Number));
+    } else if (parts[0] === "vt") {
+      uvs.push(parts.slice(1, 3).map(Number));
+    } else if (parts[0] === "f") {
+      const face = parts.slice(1).map(addCorner);
+      for (let i = 1; i < face.length - 1; i++) {
+        indices.push(face[0], face[i], face[i + 1]);
+      }
+    } else if (parts[0] === "l") {
+      const line = parts
+        .slice(1)
+        .map((token) => vertices[parseInt(token.split("/")[0], 10)])
+        .filter(Boolean);
+      if (line.length >= 2) graphLines.push(line);
+    } else if (parts[0] === "p") {
+      for (const token of parts.slice(1)) {
+        const vertexIndex = parseInt(token.split("/")[0], 10);
+        const point = vertices[vertexIndex];
+        const labelInfo = graphPointLabels.get(vertexIndex);
+        if (point) {
+          graphPoints.push({
+            position: point,
+            label: labelInfo?.label || String(graphPoints.length + 1),
+            labelPosition: labelInfo?.labelPosition || null,
+          });
+        }
+      }
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(texcoords, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.normalizeNormals();
+  geometry.computeBoundingSphere();
+  return { geometry, graphLines, graphPoints };
+}
+
+function makeTextSprite(text, size) {
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  const fontSize = 44;
+  const padding = 14;
+  const label = String(text);
+  context.font = `700 ${fontSize}px system-ui, -apple-system, sans-serif`;
+  const metrics = context.measureText(label);
+  canvas.width = Math.ceil(metrics.width + padding * 2);
+  canvas.height = fontSize + padding * 2;
+
+  context.font = `700 ${fontSize}px system-ui, -apple-system, sans-serif`;
+  context.textBaseline = "middle";
+  context.lineJoin = "round";
+  context.lineWidth = 8;
+  context.strokeStyle = "rgba(247, 247, 244, 0.96)";
+  context.fillStyle = "#111111";
+  context.strokeText(label, padding, canvas.height / 2);
+  context.fillText(label, padding, canvas.height / 2);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const material = new THREE.SpriteMaterial({
+    map: texture,
+    transparent: true,
+    depthTest: true,
+    depthWrite: false,
+  });
+  const sprite = new THREE.Sprite(material);
+  const aspect = canvas.width / canvas.height;
+  sprite.scale.set(size * aspect, size, 1);
+  sprite.renderOrder = 10;
+  sprite.userData.dispose = () => {
+    texture.dispose();
+    material.dispose();
+  };
+  return sprite;
+}
+
+// Retain every OBJ polyline knot. Resampling a CurvePath uniformly can skip
+// short segments at a handle or a vertex and cut through the surface.
+function surfacePolylineGeometry(points, radius) {
+  const sides = 6;
+  const positions = [];
+  const indices = [];
+  const tangent = new THREE.Vector3();
+  const previousTangent = new THREE.Vector3();
+  const normal = new THREE.Vector3();
+  const binormal = new THREE.Vector3();
+  const turn = new THREE.Quaternion();
+  for (let i = 0; i < points.length; i++) {
+    tangent.subVectors(
+      points[Math.min(i + 1, points.length - 1)],
+      points[Math.max(i - 1, 0)],
+    ).normalize();
+    if (i === 0) {
+      normal.set(Math.abs(tangent.x) < 0.8 ? 1 : 0,
+        Math.abs(tangent.x) < 0.8 ? 0 : 1, 0);
+    } else {
+      turn.setFromUnitVectors(previousTangent, tangent);
+      normal.applyQuaternion(turn);
+    }
+    normal.addScaledVector(tangent, -normal.dot(tangent)).normalize();
+    binormal.crossVectors(tangent, normal).normalize();
+    for (let side = 0; side < sides; side++) {
+      const angle = 2 * Math.PI * side / sides;
+      const offset = normal.clone().multiplyScalar(radius * Math.cos(angle))
+        .addScaledVector(binormal, radius * Math.sin(angle));
+      positions.push(points[i].x + offset.x, points[i].y + offset.y,
+        points[i].z + offset.z);
+      if (i > 0) {
+        const a = (i - 1) * sides + side;
+        const b = (i - 1) * sides + (side + 1) % sides;
+        indices.push(a, b, a + sides, b, b + sides, a + sides);
+      }
+    }
+    previousTangent.copy(tangent);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  return geometry;
+}
+
+function makeGraphOverlay(graphLines, graphPoints, center, radius, surfaceRoutes = false) {
+  const group = new THREE.Group();
+  // Handle dimensions stay constant as genus grows; stroke width should too.
+  const strokeRadius = surfaceRoutes ? 0.005 : Math.max(radius * 0.0016, 0.0025);
+  const labelScale = surfaceRoutes ? 0.22 : Math.max(radius * 0.075, 0.1);
+  const labelOffset = Math.max(radius * 0.012, strokeRadius * 3);
+  const strokeMaterial = new THREE.MeshBasicMaterial({
+    color: 0x111111,
+    depthTest: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+  });
+  const pointMaterial = new THREE.MeshBasicMaterial({
+    color: 0xf3f3f0,
+    depthTest: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+  });
+
+  const capPoints = [];
+  for (const line of graphLines) {
+    const points = line.map(
+      ([x, y, z]) =>
+        new THREE.Vector3(x - center.x, y - center.y, z - center.z),
+    );
+    if (points.length > 0) {
+      capPoints.push(points[0], points[points.length - 1]);
+    }
+    let tube;
+    if (surfaceRoutes) {
+      tube = surfacePolylineGeometry(points, strokeRadius);
+    } else {
+      const path = new THREE.CurvePath();
+      for (let i = 0; i < points.length - 1; i++) {
+        path.add(new THREE.LineCurve3(points[i], points[i + 1]));
+      }
+      tube = new THREE.TubeGeometry(
+        path,
+        Math.max(6, Math.min(2048, points.length - 1)),
+        strokeRadius,
+        5,
+        false,
+      );
+    }
+    group.add(new THREE.Mesh(tube, strokeMaterial));
+  }
+
+  if (capPoints.length > 0) {
+    const capGeometry = new THREE.SphereGeometry(strokeRadius * 1.08, 8, 6);
+    const capMesh = new THREE.InstancedMesh(
+      capGeometry,
+      strokeMaterial,
+      capPoints.length,
+    );
+    const matrix = new THREE.Matrix4();
+    capPoints.forEach((point, index) => {
+      matrix.setPosition(point);
+      capMesh.setMatrixAt(index, matrix);
+    });
+    capMesh.instanceMatrix.needsUpdate = true;
+    group.add(capMesh);
+  }
+
+  if (graphPoints.length > 0) {
+    const pointGeometry = new THREE.SphereGeometry(strokeRadius * 1.25, 12, 8);
+    const pointMesh = new THREE.InstancedMesh(
+      pointGeometry,
+      pointMaterial,
+      graphPoints.length,
+    );
+    const matrix = new THREE.Matrix4();
+    graphPoints.forEach(({ position: [x, y, z] }, index) => {
+      matrix.setPosition(x - center.x, y - center.y, z - center.z);
+      pointMesh.setMatrixAt(index, matrix);
+    });
+    pointMesh.instanceMatrix.needsUpdate = true;
+    group.add(pointMesh);
+
+    graphPoints.forEach(({ position: [x, y, z], label, labelPosition }) => {
+      const position = labelPosition
+        ? new THREE.Vector3(
+            labelPosition[0] - center.x,
+            labelPosition[1] - center.y,
+            labelPosition[2] - center.z,
+          )
+        : new THREE.Vector3(x - center.x, y - center.y, z - center.z);
+      const sprite = makeTextSprite(label, labelScale);
+      if (labelPosition) {
+        sprite.position.copy(position);
+      } else {
+        const normal =
+          position.lengthSq() > 1e-10
+            ? position.clone().normalize()
+            : new THREE.Vector3(0, 0, 1);
+        sprite.position.copy(position.addScaledVector(normal, labelOffset));
+      }
+      group.add(sprite);
+    });
+  }
+
+  group.userData.dispose = () => {
+    group.traverse((child) => {
+      if (child.geometry) child.geometry.dispose();
+      if (child !== group && child.userData?.dispose) child.userData.dispose();
+    });
+    strokeMaterial.dispose();
+    pointMaterial.dispose();
+  };
+  return group;
+}
+
+function renderModel(model, container) {
+  if (activeViewer) {
+    activeViewer.dispose();
+    activeViewer = null;
+  }
+
+  const viewer = document.createElement("div");
+  viewer.className = "model-viewer";
+  container.appendChild(viewer);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(viewer.clientWidth, viewer.clientHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  viewer.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf9f7f3);
+
+  const camera = new THREE.PerspectiveCamera(
+    45,
+    viewer.clientWidth / viewer.clientHeight,
+    0.01,
+    1000,
+  );
+  camera.position.set(0, -7, 4);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+
+  const parsedObj = parseObj(model.obj);
+  const { geometry, graphLines, graphPoints } = parsedObj;
+  geometry.computeBoundingBox();
+  const center = new THREE.Vector3();
+  geometry.boundingBox.getCenter(center);
+  geometry.translate(-center.x, -center.y, -center.z);
+  geometry.computeBoundingSphere();
+
+  const radius = geometry.boundingSphere?.radius || 1;
+  if (model.genus === 0 && graphPoints.length > 0) {
+    const graphCenter = new THREE.Vector3();
+    graphPoints.forEach(({ position: [x, y, z] }) => {
+      graphCenter.add(
+        new THREE.Vector3(x - center.x, y - center.y, z - center.z),
+      );
+    });
+    graphCenter.multiplyScalar(1 / graphPoints.length);
+    if (graphCenter.lengthSq() > 1e-10) {
+      graphCenter.normalize();
+      camera.position.copy(graphCenter.multiplyScalar(radius * 3.2));
+    } else {
+      camera.position.set(0, -radius * 2.6, radius * 1.3);
+    }
+  } else {
+    camera.position.set(0, -radius * 2.6, radius * 1.3);
+    camera.position.multiplyScalar(Math.min(1, Math.max(0.62, 1.1 / camera.aspect)));
+  }
+  camera.near = Math.max(0.01, radius / 100);
+  camera.far = radius * 20;
+  camera.updateProjectionMatrix();
+  controls.target.set(0, 0, 0);
+  controls.update();
+
+  const material = new THREE.MeshStandardMaterial({
+    color: 0xc8cac7,
+    side: THREE.DoubleSide,
+    roughness: 0.66,
+    metalness: 0.02,
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  scene.add(mesh);
+  const graphOverlay = makeGraphOverlay(
+    graphLines,
+    graphPoints,
+    center,
+    radius,
+    model.genus >= 2,
+  );
+  scene.add(graphOverlay);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 2.2));
+  const key = new THREE.DirectionalLight(0xffffff, 1.8);
+  key.position.set(4, -5, 7);
+  scene.add(key);
+
+  const resizeObserver = new ResizeObserver(() => {
+    const width = viewer.clientWidth;
+    const height = viewer.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  });
+  resizeObserver.observe(viewer);
+
+  let running = true;
+  const animate = () => {
+    if (!running) return;
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  };
+  animate();
+
+  activeViewer = {
+    dispose() {
+      running = false;
+      resizeObserver.disconnect();
+      controls.dispose();
+      geometry.dispose();
+      material.dispose();
+      graphOverlay.userData.dispose();
+      renderer.dispose();
+      viewer.remove();
+    },
+  };
+}
+
+export { renderModel };

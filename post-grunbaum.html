@@ -3,44 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grünbaum’s conjecture | Austin Ulrigg</title>
-  <meta name="description" content="Grünbaum’s conjecture is false for genera 3 and 4. Here are the counterexamples.">
-  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <title>Supplement: Grünbaum’s Edge-Coloring Conjecture Fails in Every Orientable Genus at Least Three | Austin Ulrigg</title>
+  <meta name="description" content="Supplement to the paper. Facial cycles, polyhedrality checks, the genus, and interactive PAGE 3D models of the counterexamples to Grünbaum’s edge-coloring conjecture in genus three and four.">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } /* page changes fade; the rest is in css/style.css under "Changing pages" */</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="css/style.css?v=2026-11-27-look">
   <style>
-    .grunbaum-main { padding-top: 20px; padding-bottom: 28px; }
-    .grunbaum-post { max-width: 1120px; }
-    .grunbaum-post .headline { margin-bottom: 16px; }
-    .counterexamples {
-      --graph-height: clamp(140px, calc(100svh - 400px), 550px);
-      --graph-gap: clamp(12px, 2.5vw, 32px);
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--graph-gap);
-      width: min(100%, calc(var(--graph-height) * 2.1 + var(--graph-gap)));
-      margin: 22px auto 18px;
+    /* The supplement: a reading column of about 65 characters; the cards, 3D viewer and tables are wider. */
+    .supp-main { padding-top: 22px; }
+    .supp { max-width: 1040px; margin: 0 auto; }
+    .supp a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .supp .btn, .supp .back-link { text-decoration: none; }
+    .supp .btn { color: var(--ink); }
+    .supp .btn--primary { color: #fff; }
+    .supp .back-link { color: var(--ink-faint); }
+    .supp .nobr { white-space: nowrap; }
+    .supp code { font-family: 'Source Code Pro', ui-monospace, Menlo, Consolas, monospace; font-size: 0.84em; }
+
+    .supp-head { text-align: center; max-width: 900px; margin: 30px auto 0; }
+    .supp-head .kicker { margin-bottom: 18px; }
+    .supp-head .headline {
+      font-size: clamp(32px, 4.6vw, 50px); line-height: 1.13; letter-spacing: -0.015em;
+      max-width: none; margin: 0 auto 28px; text-wrap: balance;
     }
-    .counterexamples .counterexample { min-width: 0; margin: 0; }
-    .counterexample a {
-      display: block;
-      height: var(--graph-height);
-      max-height: 46vw;
+    .supp-head .btn-row { justify-content: center; }
+
+    .col { max-width: 600px; margin-left: auto; margin-right: auto; }
+    .col p, .col li { font-size: 19px; line-height: 1.75; color: var(--ink-soft); }
+    .col p { margin: 0 0 1.1em; }
+    .lead { margin-top: 64px; }
+    .lead p:first-child { font-size: 21px; line-height: 1.7; color: var(--ink); }
+    .supp h2 {
+      font-family: 'Source Serif 4', serif; font-size: 32px; font-weight: 500;
+      line-height: 1.2; margin: 104px auto 12px;
     }
-    .counterexample img {
-      display: block;
-      width: 100%; height: 100%; max-width: 100%;
-      object-fit: contain;
-      background: transparent; padding: 0; border: 0;
-      border-radius: 0; box-shadow: none;
-      /* Drop out the PDF's white paper without changing any graph pixels. */
-      mix-blend-mode: multiply;
+    .supp p.call { margin: 0 auto 26px; font-family: 'Source Code Pro', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.6; color: var(--accent); }
+    .supp p.call code { font-size: inherit; }
+    .supp p.call::before {
+      content: "PAGE"; display: inline-block; margin-right: 10px; padding: 1px 7px 2px;
+      font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.12em; color: #fff; background: var(--accent); border-radius: 4px;
+      vertical-align: 1px;
     }
-    .counterexample a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
-    .prose .figure-credit { font-size: 15px; line-height: 1.6; color: var(--ink-faint); }
+
+    .faces th, .viewer-status, .viewer-placeholder, .files th {
+      font-family: 'Source Sans 3', system-ui, sans-serif;
+    }
+
+    .viewer { margin: 38px auto 0; }
+    .viewer-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin: 0 0 14px; }
+    .toggle { display: inline-flex; gap: 2px; padding: 4px; border: 1px solid rgba(22, 24, 58, 0.16); border-radius: 999px; }
+    .toggle button {
+      font: inherit; font-size: 18px; line-height: 1.2; color: var(--ink); cursor: pointer;
+      padding: 7px 20px; border: 0; border-radius: 999px; background: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .toggle button:hover { background: rgba(88, 2, 168, 0.08); }
+    .toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    .viewer-status { font-size: 15px; color: var(--ink-faint); }
+    .viewer-stage { position: relative; width: 100%; height: min(clamp(300px, 58vw, 650px), 72vh); overflow: hidden; }
+    .viewer-stage .model-viewer { position: absolute; inset: 0; }
+    .viewer-stage .model-viewer canvas { display: block; touch-action: none; }
+    .viewer-placeholder { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 16px; color: var(--ink-faint); }
+    .viewer-note { margin: 14px auto 0; max-width: 40em; font-size: 16px; line-height: 1.6; color: var(--ink-faint); text-align: center; }
+
+    .faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: 38px auto 0; align-items: start; }
+    .faces figure { margin: 0; }
+    .faces figcaption { font-size: 21px; margin: 0 0 10px 2px; }
+    .faces table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+    .faces table, .files table { border-top: 1.5px solid rgba(22, 24, 58, 0.6); border-bottom: 1.5px solid rgba(22, 24, 58, 0.6); }
+    .faces th, .files th {
+      font-size: 12.5px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase;
+      text-align: left; color: var(--ink-faint); padding: 11px 16px 9px;
+      border-bottom: 1px solid rgba(22, 24, 58, 0.3);
+    }
+    .faces th:first-child, .faces td:first-child, .files th:first-child, .files td:first-child { padding-left: 2px; }
+    .faces td { padding: 6px 14px; border-bottom: 1px solid rgba(22, 24, 58, 0.07); font-size: 16px; color: var(--ink-faint); }
+    .faces tr:last-child td { border-bottom: 0; }
+    .faces td.num { width: 3.2em; }
+    .faces td.len { width: 4.4em; }
+    .faces td.cyc { font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 16px; font-variant-numeric: lining-nums tabular-nums; word-spacing: 0.22em; color: var(--ink); white-space: nowrap; }
+
+
+    .code {
+      max-width: 780px; margin: 24px auto 28px; padding: 18px 22px; overflow-x: auto;
+      background: #f1eee8; border: 1px solid rgba(22, 24, 58, 0.08); border-radius: 12px;
+      font-family: 'Source Code Pro', ui-monospace, Menlo, Consolas, monospace;
+      font-size: 14.5px; line-height: 1.7; color: #20233c; white-space: pre;
+    }
+    .code .c { color: rgba(22, 24, 58, 0.55); }
+    .code .o { color: var(--accent); }
+
+    .files { max-width: 780px; margin: 30px auto 0; }
+    .files table { width: 100%; border-collapse: collapse; }
+    .files td { padding: 10px 16px; border-bottom: 1px solid rgba(22, 24, 58, 0.07); font-size: 17px; color: var(--ink-soft); }
+    .files tr:last-child td { border-bottom: 0; }
+
+    .refs { list-style: none; padding-left: 0; margin: 0; counter-reset: ref; }
+    .refs li { position: relative; padding-left: 2.3em; font-size: 17px; line-height: 1.65; margin-bottom: 12px; scroll-margin-top: 24px; }
+    .refs li::before { counter-increment: ref; content: "[" counter(ref) "]"; position: absolute; left: 0; color: var(--ink-faint); }
+    .refs li:target { background: rgba(88, 2, 168, 0.06); border-radius: 6px; }
+    .supp a.cite { text-decoration: none; }
+    .col p.credit { font-size: 16px; line-height: 1.65; color: var(--ink-faint); margin-top: 28px; }
+    .supp-end { margin-top: 72px; }
+
+    @media (max-width: 900px) {
+      .faces { grid-template-columns: minmax(0, 1fr); }
+      .faces { gap: 40px; }
+    }
+    @media (max-width: 720px) {
+      .lead { margin-top: 44px; }
+      .lead p:first-child { font-size: 19px; }
+      .col p, .col li { font-size: 18px; }
+      .supp h2 { font-size: 26px; margin-top: 76px; }
+      .faces td { padding: 6px 10px; }
+      .faces td:first-child { padding-left: 2px; }
+      .faces td.cyc { font-size: 15px; white-space: normal; }
+      .files th, .files td { padding-left: 9px; padding-right: 9px; }
+      .files td { font-size: 15.5px; }
+    }
   </style>
 </head>
 <body class="theme-writing">
@@ -60,31 +145,196 @@
         </nav>
       </div>
     </header>
-    <main class="main grunbaum-main">
-      <div class="post-wrap grunbaum-post">
+    <main class="main supp-main">
+      <div class="supp">
         <a class="back-link" href="writing.html">&larr; Writing</a>
-        <div class="post-head">
-          <h1 class="headline">Grünbaum’s conjecture</h1>
-        </div>
-        <article class="prose">
-          <p>Hi, <a href="https://www.openproblemgarden.org/op/grunbaums_conjecture" target="_blank" rel="noopener">Grünbaum’s conjecture</a> is false for genera 3 and 4. Here are the counterexamples:</p>
-          <div class="counterexamples">
-            <figure class="post-figure counterexample">
-              <a href="images/grunbaum-genus-3.png" target="_blank" rel="noopener" aria-label="Open the genus 3 counterexample at full size">
-                <img src="images/grunbaum-genus-3.png" width="1896" height="1808" alt="The 64-vertex counterexample, shown with a polyhedral embedding in genus 3.">
-              </a>
-              <figcaption>Genus 3</figcaption>
-            </figure>
-            <figure class="post-figure counterexample">
-              <a href="images/grunbaum-genus-4.png" target="_blank" rel="noopener" aria-label="Open the genus 4 counterexample at full size">
-                <img src="images/grunbaum-genus-4.png" width="1896" height="1888" alt="The 76-vertex counterexample, shown with a polyhedral embedding in genus 4.">
-              </a>
-              <figcaption>Genus 4</figcaption>
-            </figure>
+
+        <div class="supp-head">
+          <div class="kicker">Supplement &middot; Austin Ulrigg &middot; December 2026</div>
+          <h1 class="headline">Grünbaum’s Edge-Coloring Conjecture Fails in Every Orientable Genus at Least Three</h1>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture" target="_blank" rel="noopener">Supplement on GitHub &rarr;</a>
+            <a class="btn" href="https://genus.sandergi.com" target="_blank" rel="noopener">PAGE &rarr;</a>
           </div>
-          <p class="figure-credit">Drawings made with Gunnar Brinkmann’s <code>planar_draw</code>; see <a href="https://arxiv.org/abs/2505.01480" target="_blank" rel="noopener"><cite>Drawing maps on oriented surfaces</cite></a> (2025).</p>
-        </article>
-        <a class="back-link" href="writing.html" style="margin-top:18px;">&larr; Back to Writing</a>
+        </div>
+
+        <div class="col lead">
+          <p>This is the supplement to the paper. For the embeddings of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">G_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">G_4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> in genus three and four, it gives the facial cycles, the check that both embeddings are polyhedral, the proof that both have minimum genus, and the 3D models made by PAGE <a class="cite" href="#ref-2">[2]</a>. The files are in the <a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture" target="_blank" rel="noopener">supplement repository</a>.</p>
+        </div>
+
+        <h2 class="col" id="models">3D models</h2>
+        <p class="col call"><code>gg.embed(rotation, algorithm="none", output_format="3D")</code></p>
+        <div class="col">
+          <p>PAGE’s 3D output, written by Alexander Metzger, builds the surface as a connected sum of tori and routes the edges on it so that each vertex keeps the order of its neighbors.</p>
+        </div>
+        <div class="viewer">
+          <div class="viewer-bar">
+            <div class="toggle" role="group" aria-label="Choose a graph">
+              <button type="button" data-model="G3" aria-pressed="true"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">G_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></button>
+              <button type="button" data-model="G4" aria-pressed="false"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">G_4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></button>
+            </div>
+            <span class="viewer-status" id="model-status" aria-live="polite"></span>
+          </div>
+          <div class="viewer-stage" id="model-stage">
+            <div class="viewer-placeholder" id="model-placeholder"><span>The 3D model of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">G_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> loads when this part of the page comes into view.</span></div>
+          </div>
+          <p class="viewer-note">Drag to turn, scroll or pinch to zoom, and right-drag to move. The labels are the vertex numbers of the paper.</p>
+        </div>
+
+        <h2 class="col" id="faces">Facial cycles</h2>
+        <p class="col call"><code>gg.embed(rotation, algorithm="none", output_format="faces")</code></p>
+        <div class="col">
+          <p>PAGE writes each face as a closed walk, so a face of length <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> lists <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> vertices. It traverses each face opposite to the darts in Figures 7 and 8 of the paper.</p>
+        </div>
+        <div class="faces">
+          <figure>
+            <figcaption><span class="nobr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">G_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>,</span> 28 faces</figcaption>
+            <div>
+              <table>
+                <thead><tr><th scope="col">Face</th><th scope="col">Length</th><th scope="col">Closed walk</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td class="len">9</td><td class="cyc">1 2 28 39 25 44 34 43 4 1</td></tr>
+                  <tr><td class="num">2</td><td class="len">8</td><td class="cyc">1 3 52 62 51 58 48 2 1</td></tr>
+                  <tr><td class="num">3</td><td class="len">7</td><td class="cyc">1 4 15 7 20 12 3 1</td></tr>
+                  <tr><td class="num">4</td><td class="len">12</td><td class="cyc">2 48 59 45 64 54 63 32 42 31 38 28 2</td></tr>
+                  <tr><td class="num">5</td><td class="len">10</td><td class="cyc">3 12 22 11 18 8 55 47 60 52 3</td></tr>
+                  <tr><td class="num">6</td><td class="len">9</td><td class="cyc">4 43 30 37 35 23 10 17 15 4</td></tr>
+                  <tr><td class="num">7</td><td class="len">14</td><td class="cyc">5 24 14 23 35 27 40 32 63 50 57 55 8 19 5</td></tr>
+                  <tr><td class="num">8</td><td class="len">8</td><td class="cyc">5 13 20 7 16 18 11 24 5</td></tr>
+                  <tr><td class="num">9</td><td class="len">7</td><td class="cyc">5 19 9 17 10 21 13 5</td></tr>
+                  <tr><td class="num">10</td><td class="len">6</td><td class="cyc">6 22 12 20 13 21 6</td></tr>
+                  <tr><td class="num">11</td><td class="len">5</td><td class="cyc">6 14 24 11 22 6</td></tr>
+                  <tr><td class="num">12</td><td class="len">5</td><td class="cyc">6 21 10 23 14 6</td></tr>
+                  <tr><td class="num">13</td><td class="len">5</td><td class="cyc">7 15 17 9 16 7</td></tr>
+                  <tr><td class="num">14</td><td class="len">5</td><td class="cyc">8 18 16 9 19 8</td></tr>
+                  <tr><td class="num">15</td><td class="len">8</td><td class="cyc">25 33 40 27 36 38 31 44 25</td></tr>
+                  <tr><td class="num">16</td><td class="len">7</td><td class="cyc">25 39 29 37 30 41 33 25</td></tr>
+                  <tr><td class="num">17</td><td class="len">6</td><td class="cyc">26 42 32 40 33 41 26</td></tr>
+                  <tr><td class="num">18</td><td class="len">5</td><td class="cyc">26 34 44 31 42 26</td></tr>
+                  <tr><td class="num">19</td><td class="len">5</td><td class="cyc">26 41 30 43 34 26</td></tr>
+                  <tr><td class="num">20</td><td class="len">5</td><td class="cyc">27 35 37 29 36 27</td></tr>
+                  <tr><td class="num">21</td><td class="len">5</td><td class="cyc">28 38 36 29 39 28</td></tr>
+                  <tr><td class="num">22</td><td class="len">7</td><td class="cyc">45 59 49 57 50 61 53 45</td></tr>
+                  <tr><td class="num">23</td><td class="len">8</td><td class="cyc">45 53 60 47 56 58 51 64 45</td></tr>
+                  <tr><td class="num">24</td><td class="len">6</td><td class="cyc">46 62 52 60 53 61 46</td></tr>
+                  <tr><td class="num">25</td><td class="len">5</td><td class="cyc">46 54 64 51 62 46</td></tr>
+                  <tr><td class="num">26</td><td class="len">5</td><td class="cyc">46 61 50 63 54 46</td></tr>
+                  <tr><td class="num">27</td><td class="len">5</td><td class="cyc">47 55 57 49 56 47</td></tr>
+                  <tr><td class="num">28</td><td class="len">5</td><td class="cyc">48 58 56 49 59 48</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+          <figure>
+            <figcaption><span class="nobr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">G_4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>,</span> 32 faces</figcaption>
+            <div>
+              <table>
+                <thead><tr><th scope="col">Face</th><th scope="col">Length</th><th scope="col">Closed walk</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td class="len">12</td><td class="cyc">1 47 57 50 61 51 2 75 67 74 69 70 1</td></tr>
+                  <tr><td class="num">2</td><td class="len">12</td><td class="cyc">1 27 37 30 41 31 62 53 63 44 58 47 1</td></tr>
+                  <tr><td class="num">3</td><td class="len">13</td><td class="cyc">1 70 65 73 66 71 3 42 33 43 24 38 27 1</td></tr>
+                  <tr><td class="num">4</td><td class="len">11</td><td class="cyc">2 11 19 6 14 3 71 64 76 68 75 2</td></tr>
+                  <tr><td class="num">5</td><td class="len">10</td><td class="cyc">2 51 59 46 54 7 17 10 21 11 2</td></tr>
+                  <tr><td class="num">6</td><td class="len">9</td><td class="cyc">3 14 16 9 22 34 36 29 42 3</td></tr>
+                  <tr><td class="num">7</td><td class="len">14</td><td class="cyc">4 18 7 54 56 49 62 31 39 26 34 22 13 23 4</td></tr>
+                  <tr><td class="num">8</td><td class="len">7</td><td class="cyc">4 12 20 9 16 8 18 4</td></tr>
+                  <tr><td class="num">9</td><td class="len">8</td><td class="cyc">4 23 10 17 15 6 19 12 4</td></tr>
+                  <tr><td class="num">10</td><td class="len">6</td><td class="cyc">5 20 12 19 11 21 5</td></tr>
+                  <tr><td class="num">11</td><td class="len">5</td><td class="cyc">5 13 22 9 20 5</td></tr>
+                  <tr><td class="num">12</td><td class="len">5</td><td class="cyc">5 21 10 23 13 5</td></tr>
+                  <tr><td class="num">13</td><td class="len">5</td><td class="cyc">6 15 8 16 14 6</td></tr>
+                  <tr><td class="num">14</td><td class="len">5</td><td class="cyc">7 18 8 15 17 7</td></tr>
+                  <tr><td class="num">15</td><td class="len">7</td><td class="cyc">24 32 40 29 36 28 38 24</td></tr>
+                  <tr><td class="num">16</td><td class="len">8</td><td class="cyc">24 43 30 37 35 26 39 32 24</td></tr>
+                  <tr><td class="num">17</td><td class="len">5</td><td class="cyc">25 41 30 43 33 25</td></tr>
+                  <tr><td class="num">18</td><td class="len">6</td><td class="cyc">25 40 32 39 31 41 25</td></tr>
+                  <tr><td class="num">19</td><td class="len">5</td><td class="cyc">25 33 42 29 40 25</td></tr>
+                  <tr><td class="num">20</td><td class="len">5</td><td class="cyc">26 35 28 36 34 26</td></tr>
+                  <tr><td class="num">21</td><td class="len">5</td><td class="cyc">27 38 28 35 37 27</td></tr>
+                  <tr><td class="num">22</td><td class="len">8</td><td class="cyc">44 63 50 57 55 46 59 52 44</td></tr>
+                  <tr><td class="num">23</td><td class="len">7</td><td class="cyc">44 52 60 49 56 48 58 44</td></tr>
+                  <tr><td class="num">24</td><td class="len">5</td><td class="cyc">45 53 62 49 60 45</td></tr>
+                  <tr><td class="num">25</td><td class="len">5</td><td class="cyc">45 61 50 63 53 45</td></tr>
+                  <tr><td class="num">26</td><td class="len">6</td><td class="cyc">45 60 52 59 51 61 45</td></tr>
+                  <tr><td class="num">27</td><td class="len">5</td><td class="cyc">46 55 48 56 54 46</td></tr>
+                  <tr><td class="num">28</td><td class="len">5</td><td class="cyc">47 58 48 55 57 47</td></tr>
+                  <tr><td class="num">29</td><td class="len">6</td><td class="cyc">64 72 65 70 69 76 64</td></tr>
+                  <tr><td class="num">30</td><td class="len">6</td><td class="cyc">64 71 66 74 67 72 64</td></tr>
+                  <tr><td class="num">31</td><td class="len">6</td><td class="cyc">65 72 67 75 68 73 65</td></tr>
+                  <tr><td class="num">32</td><td class="len">6</td><td class="cyc">66 73 68 76 69 74 66</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+        </div>
+
+
+        <h2 class="col" id="polyhedrality">Polyhedrality</h2>
+        <p class="col call"><code>gg.is_polyhedral(faces)</code></p>
+        <div class="col">
+          <p>An embedding is polyhedral if every face is bounded by a cycle and any two faces meet in a single vertex, a single edge, or not at all. PAGE’s <a href="https://github.com/austinulrigg/genus/blob/polyhedral-check/src/graph_genus/_core.py#L186" target="_blank" rel="noopener"><code>is_polyhedral</code></a> checks this for every face and every pair of faces.</p>
+        </div>
+<pre class="code"><span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(G3, algorithm="none", output_format="faces")
+<span class="o">&gt;&gt;&gt;</span> genus, len(faces), gg.is_polyhedral(faces)
+<span class="o">(3, 28, True)</span>
+<span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(G4, algorithm="none", output_format="faces")
+<span class="o">&gt;&gt;&gt;</span> genus, len(faces), gg.is_polyhedral(faces)
+<span class="o">(4, 32, True)</span></pre>
+
+        <h2 class="col" id="genus">Genus</h2>
+        <p class="col call"><code>GLB=3 ADJ=G3/rotation.txt ./page</code></p>
+        <div class="col">
+          <p>The graph <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">G_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> contains three pairwise disjoint copies of <span class="nobr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>S</mi><msub><mi>n</mi><mn>7</mn></msub><mo>−</mo><mo stretchy="false">{</mo><msub><mi>a</mi><mn>1</mn></msub><msub><mi>a</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>b</mi><mn>1</mn></msub><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">X=Sn_7-\{a_1a_2,b_1b_2\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span>,</span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">G_4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> contains three copies of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> and the Heawood graph minus a vertex, all pairwise disjoint. Each of these subgraphs contains a subdivision of <span class="nobr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mn>3</mn><mo separator="true">,</mo><mn>3</mn></mrow></msub></mrow><annotation encoding="application/x-tex">K_{3,3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span><span class="mpunct mtight">,</span><span class="mord mtight">3</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>.</span> Since genus is additive over blocks <a class="cite" href="#ref-1">[1]</a>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">G_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> has genus at least three and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">G_4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> has genus at least four. Given these lower bounds as <code>GLB</code>, PAGE reports genus three and four.</p>
+        </div>
+<pre class="code">STDOUT=1 GLB=3 ADJ=G3/rotation.txt ../Genus/PAGE/page &gt; G3/page.out
+STDOUT=1 GLB=4 ADJ=G4/rotation.txt ../Genus/PAGE/page &gt; G4/page.out
+head -n 1 G3/page.out  <span class="c"># Solution with 28 cycles (genus 3) found in 0 iterations:</span>
+head -n 1 G4/page.out  <span class="c"># Solution with 32 cycles (genus 4) found in 0 iterations:</span></pre>
+
+        <h2 class="col" id="reproducing">Reproducing the supplement</h2>
+        <div class="col">
+          <p>Run these commands in the folder of the supplement repository. The faces and the polyhedrality check use the <a href="https://github.com/austinulrigg/genus/tree/polyhedral-check" target="_blank" rel="noopener"><code>polyhedral-check</code> branch</a> of PAGE, which adds <code>output_format="faces"</code> and <code>is_polyhedral</code> to PAGE’s Python package. With <code>algorithm="none"</code>, PAGE uses the rotation system as given.</p>
+        </div>
+<pre class="code">pip install "git+https://github.com/austinulrigg/genus@polyhedral-check"</pre>
+<pre class="code">import graph_genus as gg
+
+rows = open("G3/rotation.txt").read().splitlines()[1:]
+<span class="c"># PAGE's Python input numbers the vertices from 0</span>
+rotation = [[int(v) - 1 for v in row.split()] for row in rows]
+
+genus, faces = gg.embed(rotation, algorithm="none", output_format="faces")
+print(genus, len(faces), gg.is_polyhedral(faces))  <span class="c"># 3 28 True</span>
+genus, obj = gg.embed(rotation, algorithm="none", output_format="3D")</pre>
+        <div class="col">
+          <p>For <code>G4/rotation.txt</code> the same lines print <code>4 32 True</code>. The genus uses PAGE’s C program from <a href="https://github.com/SanderGi/Genus" target="_blank" rel="noopener">Alexander Metzger’s repository</a>, built next to the supplement repository.</p>
+        </div>
+<pre class="code">git clone https://github.com/SanderGi/Genus.git ../Genus
+make -C ../Genus/PAGE page</pre>
+        <div class="files">
+          <table>
+            <thead><tr><th scope="col">File</th><th scope="col"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">G_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></th><th scope="col"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">G_4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></th></tr></thead>
+            <tbody>
+              <tr><td>Rotation system</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G3/rotation.txt" target="_blank" rel="noopener">rotation.txt</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G4/rotation.txt" target="_blank" rel="noopener">rotation.txt</a></td></tr>
+              <tr><td>Facial cycles</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G3/faces.txt" target="_blank" rel="noopener">faces.txt</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G4/faces.txt" target="_blank" rel="noopener">faces.txt</a></td></tr>
+              <tr><td>3D model</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G3/model.obj" target="_blank" rel="noopener">model.obj</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G4/model.obj" target="_blank" rel="noopener">model.obj</a></td></tr>
+              <tr><td>PAGE’s output for the genus</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G3/page.out" target="_blank" rel="noopener">page.out</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G4/page.out" target="_blank" rel="noopener">page.out</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="col" id="references">References</h2>
+        <div class="col">
+          <ol class="refs">
+            <li id="ref-1">J. Battle, F. Harary, Y. Kodama, and J. W. T. Youngs, <a href="https://doi.org/10.1090/S0002-9904-1962-10847-7" target="_blank" rel="noopener"><cite>Additivity of the genus of a graph</cite></a>, Bull. Amer. Math. Soc. 68 (1962), 565&ndash;568.</li>
+            <li id="ref-2">A. Metzger and A. Ulrigg, <a href="https://doi.org/10.1016/j.disc.2026.115308" target="_blank" rel="noopener"><cite>An efficient genus algorithm based on graph rotations</cite></a>, Discrete Math. 349 (2026), no. 12, Article 115308.</li>
+          </ol>
+          <p class="credit">The 3D viewer is from PAGE’s web app by Alexander Metzger, used under the GNU General Public License, version 2, with three.js r165.</p>
+        </div>
+
+        <div class="col supp-end">
+          <a class="back-link" href="writing.html">&larr; Back to Writing</a>
+        </div>
       </div>
     </main>
     <footer class="footer">
@@ -93,5 +343,82 @@
       <a href="mailto:austinul@uw.edu">austinul@uw.edu</a>
     </footer>
   </div>
+  <script>
+    // Browsers without import maps cannot load the viewer below.
+    if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("importmap"))) {
+      document.getElementById("model-placeholder").textContent = "This browser cannot show the 3D model. The OBJ files are in the supplement repository.";
+    }
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    // Shows PAGE's 3D models of G3 and G4 in PAGE's own viewer (js/grunbaum/page-viewer.js).
+    import { renderModel } from "./js/grunbaum/page-viewer.js";
+
+    const stage = document.getElementById("model-stage");
+    const status = document.getElementById("model-status");
+    const placeholder = document.getElementById("model-placeholder");
+    const buttons = [...document.querySelectorAll("[data-model]")];
+    const models = { G3: { genus: 3, label: "G₃" }, G4: { genus: 4, label: "G₄" } };
+    const texts = new Map();
+    let current = null;
+
+    // The models are PAGE's OBJ files, compressed with gzip.
+    function fetchObj(name) {
+      if (!texts.has(name)) {
+        texts.set(name, (async () => {
+          const response = await fetch(`data/grunbaum/${name}.obj.gz`);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const bytes = new Uint8Array(await response.arrayBuffer());
+          if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return new TextDecoder().decode(bytes);
+          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+          return new Response(stream).text();
+        })());
+      }
+      return texts.get(name);
+    }
+
+    async function show(name) {
+      current = name;
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.model === name)));
+      status.textContent = `Loading the model of ${models[name].label}…`;
+      try {
+        const obj = await fetchObj(name);
+        if (current !== name) return;
+        renderModel({ obj, genus: models[name].genus }, stage);
+        placeholder.hidden = true;
+        status.textContent = "";
+      } catch (error) {
+        texts.delete(name);
+        if (current !== name) return;
+        status.textContent = "";
+        placeholder.hidden = false;
+        placeholder.textContent = "The 3D model could not be shown in this browser. The OBJ files are in the supplement repository.";
+        console.error(error);
+      }
+    }
+
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      if (button.dataset.model !== current) show(button.dataset.model);
+    }));
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          if (!current) show("G3");
+        }
+      }, { rootMargin: "300px 0px" });
+      observer.observe(stage);
+    } else {
+      show("G3");
+    }
+  </script>
 </body>
 </html>
