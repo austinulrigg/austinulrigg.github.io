@@ -32,7 +32,8 @@
     .entry-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 12px 0 0; font-size: 16px; line-height: 1.6; }
     .entry-links a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
     .entry-links a:hover { color: var(--ink); }
-    /* A drawing for each paper. It turns by one of its own symmetries, like the one on About. */
+    /* A drawing for each paper. It turns by one of its own symmetries, like the one on About.
+       The 54-vertex snark has no symmetries, so its picture (a canvas drawn by js/snark-figure.js) turns once around instead. */
     .entry {
       display: grid; grid-template-columns: minmax(0, 1fr) 180px; grid-template-rows: auto auto auto 1fr; column-gap: 40px;
       grid-template-areas: "top fig" "body fig" "pub fig" "links fig";
@@ -42,19 +43,19 @@
     .entry-publication { grid-area: pub; }
     .entry-links { grid-area: links; align-self: start; }
     .entry-fig { grid-area: fig; align-self: center; margin: 0; text-align: center; }
-    .entry-fig img { display: block; width: 180px; height: 180px; transition: transform 1.2s ease; }
+    .entry-fig img, .entry-fig canvas { display: block; width: 180px; height: 180px; transition: transform 1.2s ease; }
     .entry:hover .entry-fig img, .entry:focus-within .entry-fig img { transform: rotate(var(--turn)); }
     .entry-fig figcaption { margin-top: 10px; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: var(--ink-faint); }
     @media (max-width: 1239px) {
       .entry { display: block; }
       .entry::after { content: ""; display: block; clear: both; }
       .entry-fig { float: right; margin: 2px 0 10px 20px; }
-      .entry-fig img { width: 104px; height: 104px; }
+      .entry-fig img, .entry-fig canvas { width: 104px; height: 104px; }
       .entry-fig figcaption { display: none; }
     }
     @media (max-width: 560px) {
       .entry-fig { margin-left: 16px; }
-      .entry-fig img { width: 84px; height: 84px; }
+      .entry-fig img, .entry-fig canvas { width: 84px; height: 84px; }
     }
     @media (max-width: 900px) {
       .research-grid { grid-template-columns: 1fr; gap: 10px; }
@@ -93,8 +94,8 @@
         <div class="entries">
           <article class="entry" id="grunbaum-preprint">
             <figure class="entry-fig">
-              <img src="images/research/heawood.svg" width="180" height="180" alt="The Heawood graph, drawn with seven-fold symmetry" style="--turn:51.4285714286deg">
-              <figcaption>Heawood graph</figcaption>
+              <img src="images/research/snark-54.webp" width="180" height="180" alt="The 54-vertex snark from the paper, embedded in a sphere with three handles" data-snark-figure>
+              <figcaption>54-vertex snark</figcaption>
             </figure>
             <div class="entry-top">
               <a class="entry-title" href="post-grunbaum-preprint.html">Grünbaum’s Edge-Coloring Conjecture Fails in Every Orientable Genus at Least Three</a>
@@ -162,5 +163,6 @@
       <a href="mailto:austinul@uw.edu">austinul@uw.edu</a>
     </footer>
   </div>
+  <script src="js/snark-figure.js?v=2026-12-08" defer></script>
 </body>
 </html>
