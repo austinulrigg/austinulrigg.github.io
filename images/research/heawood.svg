@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="heawood-title heawood-description">
+<title id="heawood-title">Heawood graph</title>
+<desc id="heawood-description">The 14-vertex, 21-edge cubic bipartite Heawood graph, drawn with sevenfold rotational symmetry. Dark and hollow vertices distinguish the two bipartition classes; the seven chords are purple.</desc>
+<path d="M200 22L339.17 310.98M339.17 89.02L200 378M373.54 239.61L60.83 310.98M277.23 360.37L26.46 160.39M122.77 360.37L122.77 39.63M26.46 239.61L277.23 39.63M60.83 89.02L373.54 160.39" fill="none" stroke="#5802a8" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M200 22L122.77 39.63M200 22L277.23 39.63M339.17 89.02L277.23 39.63M339.17 89.02L373.54 160.39M373.54 239.61L373.54 160.39M373.54 239.61L339.17 310.98M277.23 360.37L339.17 310.98M277.23 360.37L200 378M122.77 360.37L200 378M122.77 360.37L60.83 310.98M26.46 239.61L60.83 310.98M26.46 239.61L26.46 160.39M60.83 89.02L26.46 160.39M60.83 89.02L122.77 39.63" fill="none" stroke="#16183a" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="200" cy="22" r="7.5" fill="#16183a"/>
+<circle cx="339.17" cy="89.02" r="7.5" fill="#16183a"/>
+<circle cx="373.54" cy="239.61" r="7.5" fill="#16183a"/>
+<circle cx="277.23" cy="360.37" r="7.5" fill="#16183a"/>
+<circle cx="122.77" cy="360.37" r="7.5" fill="#16183a"/>
+<circle cx="26.46" cy="239.61" r="7.5" fill="#16183a"/>
+<circle cx="60.83" cy="89.02" r="7.5" fill="#16183a"/>
+<circle cx="122.77" cy="39.63" r="6.4" fill="#ffffff" stroke="#16183a" stroke-width="2.2"/>
+<circle cx="277.23" cy="39.63" r="6.4" fill="#ffffff" stroke="#16183a" stroke-width="2.2"/>
+<circle cx="373.54" cy="160.39" r="6.4" fill="#ffffff" stroke="#16183a" stroke-width="2.2"/>
+<circle cx="339.17" cy="310.98" r="6.4" fill="#ffffff" stroke="#16183a" stroke-width="2.2"/>
+<circle cx="200" cy="378" r="6.4" fill="#ffffff" stroke="#16183a" stroke-width="2.2"/>
+<circle cx="60.83" cy="310.98" r="6.4" fill="#ffffff" stroke="#16183a" stroke-width="2.2"/>
+<circle cx="26.46" cy="160.39" r="6.4" fill="#ffffff" stroke="#16183a" stroke-width="2.2"/>
+</svg>
