@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Supplement: Grünbaum’s Edge-Coloring Conjecture Fails in Every Orientable Genus at Least Three | Austin Ulrigg</title>
-  <meta name="description" content="Supplement to the paper. Facial cycles, polyhedrality checks, and interactive PAGE 3D models of the counterexamples to Grünbaum’s edge-coloring conjecture in genus three and four.">
+  <meta name="description" content="Supplement to the paper. Facial cycles, polyhedrality checks, the genus, and interactive PAGE 3D models of the counterexamples to Grünbaum’s edge-coloring conjecture in genus three and four.">
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } /* page changes fade; the rest is in css/style.css under "Changing pages" */</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,7 +160,7 @@
         </div>
 
         <div class="col lead">
-          <p>This is the supplement to the paper. For the embeddings of $G_3$ and $G_4$ in genus three and four, it gives the facial cycles, the check that both embeddings are polyhedral, and the 3D models made by PAGE <a class="cite" href="#ref-2">[2]</a>. It also gives the embedding of $Y'$ in Figure 5 of the paper and the embeddings of the graphs on 64 and 76 vertices in Section 5. The files are in the <a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture" target="_blank" rel="noopener">supplement repository</a>.</p>
+          <p>This is the supplement to the paper. For the embeddings of $G_3$ and $G_4$ in genus three and four, it gives the facial cycles, the check that both embeddings are polyhedral, the proof that both have minimum genus, and the 3D models made by PAGE <a class="cite" href="#ref-3">[3]</a>. It also gives the embedding of $Y'$ in Figure 5 of the paper and the embeddings of the graphs on 64 and 76 vertices in Section 5. The files are in the <a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture" target="_blank" rel="noopener">supplement repository</a>.</p>
         </div>
 
         <h2 class="col" id="models">3D models</h2>
@@ -274,9 +274,16 @@
 <span class="o">(4, 27, True)</span></pre>
 
         <h2 class="col" id="genus">Genus</h2>
+        <p class="col call"><code>gg.embed(rotation, algorithm="multi_genus")</code></p>
         <div class="col">
-          <p>The graph $G_3$ contains two disjoint copies of $X$, and $G_4$ contains two copies of $X$ and the Heawood graph minus a vertex, all pairwise disjoint. Each of these subgraphs contains a subdivision of <span class="nobr">$K_{3,3}$.</span> Since genus is additive over blocks <a class="cite" href="#ref-1">[1]</a>, $G_3$ has genus at least two and $G_4$ has genus at least three.</p>
+          <p>The graph $G_3$ contains two disjoint copies of $X$, and $G_4$ contains two copies of $X$ and the Heawood graph minus a vertex, all pairwise disjoint. Each of these subgraphs contains a subdivision of <span class="nobr">$K_{3,3}$.</span> Since genus is additive over blocks <a class="cite" href="#ref-1">[1]</a>, $G_3$ has genus at least two and $G_4$ has genus at least three. PAGE’s package also runs Gunnar Brinkmann’s <code>multi_genus</code> <a class="cite" href="#ref-2">[2]</a>, which computes the genus of a graph from the graph alone. It gives genus three for $G_3$ and four for <span class="nobr">$G_4$.</span></p>
         </div>
+<pre class="code"><span class="o">&gt;&gt;&gt;</span> genus, _ = gg.embed(G3, algorithm="multi_genus")
+<span class="o">&gt;&gt;&gt;</span> genus
+<span class="o">3</span>
+<span class="o">&gt;&gt;&gt;</span> genus, _ = gg.embed(G4, algorithm="multi_genus")
+<span class="o">&gt;&gt;&gt;</span> genus
+<span class="o">4</span></pre>
 
         <h2 class="col" id="figure-5">The embedding in Figure 5</h2>
         <div class="col">
@@ -496,7 +503,8 @@ make -C ../Genus/PAGE page</pre>
         <div class="col">
           <ol class="refs">
             <li id="ref-1">J. Battle, F. Harary, Y. Kodama, and J. W. T. Youngs, <a href="https://doi.org/10.1090/S0002-9904-1962-10847-7" target="_blank" rel="noopener"><cite>Additivity of the genus of a graph</cite></a>, Bull. Amer. Math. Soc. 68 (1962), 565&ndash;568.</li>
-            <li id="ref-2">A. Metzger and A. Ulrigg, <a href="https://doi.org/10.1016/j.disc.2026.115308" target="_blank" rel="noopener"><cite>An efficient genus algorithm based on graph rotations</cite></a>, Discrete Math. 349 (2026), no. 12, Article 115308.</li>
+            <li id="ref-2">G. Brinkmann, <a href="https://doi.org/10.26493/1855-3974.2320.c2d" target="_blank" rel="noopener"><cite>A practical algorithm for the computation of the genus</cite></a>, Ars Math. Contemp. 22 (2022), no. 4, #P4.01.</li>
+            <li id="ref-3">A. Metzger and A. Ulrigg, <a href="https://doi.org/10.1016/j.disc.2026.115308" target="_blank" rel="noopener"><cite>An efficient genus algorithm based on graph rotations</cite></a>, Discrete Math. 349 (2026), no. 12, Article 115308.</li>
           </ol>
           <p class="credit">The 3D viewer is from PAGE’s web app by Alexander Metzger, used under the GNU General Public License, version 2, with three.js r165.</p>
         </div>
