@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Supplement: Grünbaum’s Edge-Coloring Conjecture Fails in Every Orientable Genus at Least Three | Austin Ulrigg</title>
-  <meta name="description" content="Supplement to the paper. Facial cycles, polyhedrality checks, the genus, and interactive PAGE 3D models of the counterexamples to Grünbaum’s edge-coloring conjecture in genus three and four.">
+  <meta name="description" content="Supplement to the paper. Facial cycles, polyhedrality checks, and interactive PAGE 3D models of the counterexamples to Grünbaum’s edge-coloring conjecture in genus three and four.">
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } /* page changes fade; the rest is in css/style.css under "Changing pages" */</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +86,7 @@
     .faces tr:last-child td { border-bottom: 0; }
     .faces td.num { width: 3.2em; }
     .faces td.len { width: 4.4em; }
+    .faces td.lab { width: 7em; }
     .faces td.cyc { font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 16px; font-variant-numeric: lining-nums tabular-nums; word-spacing: 0.22em; color: var(--ink); white-space: nowrap; }
 
 
@@ -159,7 +160,7 @@
         </div>
 
         <div class="col lead">
-          <p>This is the supplement to the paper. For the embeddings of $G_3$ and $G_4$ in genus three and four, it gives the facial cycles, the check that both embeddings are polyhedral, the proof that both have minimum genus, and the 3D models made by PAGE <a class="cite" href="#ref-2">[2]</a>. It also gives the embeddings of the smaller counterexamples on 54 and 66 vertices in Section 5 of the paper. The files are in the <a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture" target="_blank" rel="noopener">supplement repository</a>.</p>
+          <p>This is the supplement to the paper. For the embeddings of $G_3$ and $G_4$ in genus three and four, it gives the facial cycles, the check that both embeddings are polyhedral, and the 3D models made by PAGE <a class="cite" href="#ref-2">[2]</a>. It also gives the embedding of $Y'$ in Figure 5 of the paper and the embeddings of the graphs on 64 and 76 vertices in Section 5. The files are in the <a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture" target="_blank" rel="noopener">supplement repository</a>.</p>
         </div>
 
         <h2 class="col" id="models">3D models</h2>
@@ -178,17 +179,189 @@
           <div class="viewer-stage" id="model-stage">
             <div class="viewer-placeholder" id="model-placeholder"><span>The 3D model of $G_3$ loads when this part of the page comes into view.</span></div>
           </div>
-          <p class="viewer-note">Drag to turn, scroll or pinch to zoom, and right-drag to move. The labels are the vertex numbers of the paper.</p>
+          <p class="viewer-note">Drag to turn, scroll or pinch to zoom, and right-drag to move. The labels are the vertex numbers in Figures 8 and 9 of the paper.</p>
         </div>
 
         <h2 class="col" id="faces">Facial cycles</h2>
         <p class="col call"><code>gg.embed(rotation, algorithm="none", output_format="faces")</code></p>
         <div class="col">
-          <p>PAGE writes each face as a closed walk, so a face of length $k$ lists $k+1$ vertices. It traverses each face opposite to the darts in Figures 7 and 8 of the paper.</p>
+          <p>PAGE writes each face as a closed walk, so a face of length $k$ lists $k+1$ vertices. The vertices are numbered as in Figures 8 and 9 of the paper, and PAGE traverses each face in the direction of the darts there. In $G_3$, the vertices $1,\dots,14$ come from the Blanuša snark $B$, and $15,\dots,34$ and $35,\dots,54$ are the two copies of <span class="nobr">$X=Sn_7-\{a_1a_2,b_1b_2\}$.</span> In $G_4$, the vertices $1,\dots,53$ are the vertices $2,\dots,54$ of $G_3$, and $54,\dots,66$ are the Heawood graph minus a vertex.</p>
         </div>
         <div class="faces">
           <figure>
-            <figcaption><span class="nobr">$G_3$,</span> 28 faces</figcaption>
+            <figcaption><span class="nobr">$G_3$,</span> 23 faces</figcaption>
+            <div>
+              <table>
+                <thead><tr><th scope="col">Face</th><th scope="col">Length</th><th scope="col">Closed walk</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td class="len">5</td><td class="cyc">1 2 11 8 6 1</td></tr>
+                  <tr><td class="num">2</td><td class="len">5</td><td class="cyc">1 5 7 14 2 1</td></tr>
+                  <tr><td class="num">3</td><td class="len">16</td><td class="cyc">1 6 52 47 44 37 35 10 4 16 22 26 25 28 32 5 1</td></tr>
+                  <tr><td class="num">4</td><td class="len">13</td><td class="cyc">2 14 54 51 38 36 9 3 15 21 33 34 11 2</td></tr>
+                  <tr><td class="num">5</td><td class="len">6</td><td class="cyc">3 9 12 4 10 13 3</td></tr>
+                  <tr><td class="num">6</td><td class="len">9</td><td class="cyc">3 13 7 5 32 27 24 17 15 3</td></tr>
+                  <tr><td class="num">7</td><td class="len">8</td><td class="cyc">4 12 8 11 34 31 18 16 4</td></tr>
+                  <tr><td class="num">8</td><td class="len">10</td><td class="cyc">6 8 12 9 36 42 46 45 48 52 6</td></tr>
+                  <tr><td class="num">9</td><td class="len">8</td><td class="cyc">7 13 10 35 41 53 54 14 7</td></tr>
+                  <tr><td class="num">10</td><td class="len">6</td><td class="cyc">15 17 23 19 20 21 15</td></tr>
+                  <tr><td class="num">11</td><td class="len">5</td><td class="cyc">16 18 19 23 22 16</td></tr>
+                  <tr><td class="num">12</td><td class="len">5</td><td class="cyc">17 24 26 22 23 17</td></tr>
+                  <tr><td class="num">13</td><td class="len">7</td><td class="cyc">18 31 29 28 25 20 19 18</td></tr>
+                  <tr><td class="num">14</td><td class="len">8</td><td class="cyc">20 25 26 24 27 30 33 21 20</td></tr>
+                  <tr><td class="num">15</td><td class="len">5</td><td class="cyc">27 32 28 29 30 27</td></tr>
+                  <tr><td class="num">16</td><td class="len">5</td><td class="cyc">29 31 34 33 30 29</td></tr>
+                  <tr><td class="num">17</td><td class="len">6</td><td class="cyc">35 37 43 39 40 41 35</td></tr>
+                  <tr><td class="num">18</td><td class="len">5</td><td class="cyc">36 38 39 43 42 36</td></tr>
+                  <tr><td class="num">19</td><td class="len">5</td><td class="cyc">37 44 46 42 43 37</td></tr>
+                  <tr><td class="num">20</td><td class="len">7</td><td class="cyc">38 51 49 48 45 40 39 38</td></tr>
+                  <tr><td class="num">21</td><td class="len">8</td><td class="cyc">40 45 46 44 47 50 53 41 40</td></tr>
+                  <tr><td class="num">22</td><td class="len">5</td><td class="cyc">47 52 48 49 50 47</td></tr>
+                  <tr><td class="num">23</td><td class="len">5</td><td class="cyc">49 51 54 53 50 49</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+          <figure>
+            <figcaption><span class="nobr">$G_4$,</span> 27 faces</figcaption>
+            <div>
+              <table>
+                <thead><tr><th scope="col">Face</th><th scope="col">Length</th><th scope="col">Closed walk</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td class="len">9</td><td class="cyc">1 64 61 62 65 54 4 6 13 1</td></tr>
+                  <tr><td class="num">2</td><td class="len">9</td><td class="cyc">1 10 7 5 56 55 66 63 64 1</td></tr>
+                  <tr><td class="num">3</td><td class="len">13</td><td class="cyc">1 13 53 50 37 35 8 2 14 20 32 33 10 1</td></tr>
+                  <tr><td class="num">4</td><td class="len">6</td><td class="cyc">2 8 11 3 9 12 2</td></tr>
+                  <tr><td class="num">5</td><td class="len">9</td><td class="cyc">2 12 6 4 31 26 23 16 14 2</td></tr>
+                  <tr><td class="num">6</td><td class="len">20</td><td class="cyc">3 15 21 25 24 27 31 4 54 57 60 59 56 5 51 46 43 36 34 9 3</td></tr>
+                  <tr><td class="num">7</td><td class="len">8</td><td class="cyc">3 11 7 10 33 30 17 15 3</td></tr>
+                  <tr><td class="num">8</td><td class="len">10</td><td class="cyc">5 7 11 8 35 41 45 44 47 51 5</td></tr>
+                  <tr><td class="num">9</td><td class="len">8</td><td class="cyc">6 12 9 34 40 52 53 13 6</td></tr>
+                  <tr><td class="num">10</td><td class="len">6</td><td class="cyc">14 16 22 18 19 20 14</td></tr>
+                  <tr><td class="num">11</td><td class="len">5</td><td class="cyc">15 17 18 22 21 15</td></tr>
+                  <tr><td class="num">12</td><td class="len">5</td><td class="cyc">16 23 25 21 22 16</td></tr>
+                  <tr><td class="num">13</td><td class="len">7</td><td class="cyc">17 30 28 27 24 19 18 17</td></tr>
+                  <tr><td class="num">14</td><td class="len">8</td><td class="cyc">19 24 25 23 26 29 32 20 19</td></tr>
+                  <tr><td class="num">15</td><td class="len">5</td><td class="cyc">26 31 27 28 29 26</td></tr>
+                  <tr><td class="num">16</td><td class="len">5</td><td class="cyc">28 30 33 32 29 28</td></tr>
+                  <tr><td class="num">17</td><td class="len">6</td><td class="cyc">34 36 42 38 39 40 34</td></tr>
+                  <tr><td class="num">18</td><td class="len">5</td><td class="cyc">35 37 38 42 41 35</td></tr>
+                  <tr><td class="num">19</td><td class="len">5</td><td class="cyc">36 43 45 41 42 36</td></tr>
+                  <tr><td class="num">20</td><td class="len">7</td><td class="cyc">37 50 48 47 44 39 38 37</td></tr>
+                  <tr><td class="num">21</td><td class="len">8</td><td class="cyc">39 44 45 43 46 49 52 40 39</td></tr>
+                  <tr><td class="num">22</td><td class="len">5</td><td class="cyc">46 51 47 48 49 46</td></tr>
+                  <tr><td class="num">23</td><td class="len">5</td><td class="cyc">48 50 53 52 49 48</td></tr>
+                  <tr><td class="num">24</td><td class="len">6</td><td class="cyc">54 65 66 55 58 57 54</td></tr>
+                  <tr><td class="num">25</td><td class="len">6</td><td class="cyc">55 56 59 62 61 58 55</td></tr>
+                  <tr><td class="num">26</td><td class="len">6</td><td class="cyc">57 58 61 64 63 60 57</td></tr>
+                  <tr><td class="num">27</td><td class="len">6</td><td class="cyc">59 60 63 66 65 62 59</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+        </div>
+
+
+        <h2 class="col" id="polyhedrality">Polyhedrality</h2>
+        <p class="col call"><code>gg.is_polyhedral(faces)</code></p>
+        <div class="col">
+          <p>An embedding is polyhedral if every face is bounded by a cycle and any two faces meet in a single vertex, a single edge, or not at all. PAGE’s <a href="https://github.com/austinulrigg/genus/blob/polyhedral-check/src/graph_genus/_core.py#L186" target="_blank" rel="noopener"><code>is_polyhedral</code></a> checks this for every face and every pair of faces.</p>
+        </div>
+<pre class="code"><span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(G3, algorithm="none", output_format="faces")
+<span class="o">&gt;&gt;&gt;</span> genus, len(faces), gg.is_polyhedral(faces)
+<span class="o">(3, 23, True)</span>
+<span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(G4, algorithm="none", output_format="faces")
+<span class="o">&gt;&gt;&gt;</span> genus, len(faces), gg.is_polyhedral(faces)
+<span class="o">(4, 27, True)</span></pre>
+
+        <h2 class="col" id="genus">Genus</h2>
+        <div class="col">
+          <p>The graph $G_3$ contains two disjoint copies of $X$, and $G_4$ contains two copies of $X$ and the Heawood graph minus a vertex, all pairwise disjoint. Each of these subgraphs contains a subdivision of <span class="nobr">$K_{3,3}$.</span> Since genus is additive over blocks <a class="cite" href="#ref-1">[1]</a>, $G_3$ has genus at least two and $G_4$ has genus at least three.</p>
+        </div>
+
+        <h2 class="col" id="figure-5">The embedding in Figure 5</h2>
+        <div class="col">
+          <p>Let $B$ be the Blanuša snark on 18 vertices with graph6 code <code>Q???C@?GCoOoDO[?CcAO_?k?J??</code>, with its vertices numbered $0,\dots,17$ in the order of the code, and let $Y'$ be obtained from $B$ by contracting the edges $\{3,13\}$ and $\{6,16\}$ to vertices $z_1$ and <span class="nobr">$z_2$.</span> Section 4 of the paper uses the embedding of $Y'$ in the torus in Figure 5. Below, $z_1$ is vertex 4 and $z_2$ is vertex 7. Their orders $11,2,13,3$ and $12,10,16,9$ are $10,1,12,2$ and $11,9,17,8$ in the labels of $B$, so the order is alternating at both. Read clockwise, the orders in Figure 5 are those in the table.</p>
+        </div>
+        <div class="faces">
+          <figure>
+            <figcaption><span class="nobr">$Y'$,</span> rotation in the torus</figcaption>
+            <div>
+              <table>
+                <thead><tr><th scope="col">Vertex</th><th scope="col">In Figure 5</th><th scope="col">Neighbors in cyclic order</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td class="lab">0</td><td class="cyc">8 11 12</td></tr>
+                  <tr><td class="num">2</td><td class="lab">1</td><td class="cyc">4 15 9</td></tr>
+                  <tr><td class="num">3</td><td class="lab">2</td><td class="cyc">4 14 10</td></tr>
+                  <tr><td class="num">4</td><td class="lab">$z_1$</td><td class="cyc">11 2 13 3</td></tr>
+                  <tr><td class="num">5</td><td class="lab">4</td><td class="cyc">11 16 15</td></tr>
+                  <tr><td class="num">6</td><td class="lab">5</td><td class="cyc">12 14 13</td></tr>
+                  <tr><td class="num">7</td><td class="lab">$z_2$</td><td class="cyc">12 10 16 9</td></tr>
+                  <tr><td class="num">8</td><td class="lab">7</td><td class="cyc">1 13 16</td></tr>
+                  <tr><td class="num">9</td><td class="lab">8</td><td class="cyc">2 14 7</td></tr>
+                  <tr><td class="num">10</td><td class="lab">9</td><td class="cyc">3 15 7</td></tr>
+                  <tr><td class="num">11</td><td class="lab">10</td><td class="cyc">1 5 4</td></tr>
+                  <tr><td class="num">12</td><td class="lab">11</td><td class="cyc">1 7 6</td></tr>
+                  <tr><td class="num">13</td><td class="lab">12</td><td class="cyc">4 8 6</td></tr>
+                  <tr><td class="num">14</td><td class="lab">14</td><td class="cyc">3 6 9</td></tr>
+                  <tr><td class="num">15</td><td class="lab">15</td><td class="cyc">2 5 10</td></tr>
+                  <tr><td class="num">16</td><td class="lab">17</td><td class="cyc">5 8 7</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+          <figure>
+            <figcaption><span class="nobr">$Y'$,</span> 9 faces</figcaption>
+            <div>
+              <table>
+                <thead><tr><th scope="col">Face</th><th scope="col">Length</th><th scope="col">Closed walk</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td class="len">5</td><td class="cyc">1 8 13 6 12 1</td></tr>
+                  <tr><td class="num">2</td><td class="len">5</td><td class="cyc">1 11 5 16 8 1</td></tr>
+                  <tr><td class="num">3</td><td class="len">7</td><td class="cyc">1 12 7 10 3 4 11 1</td></tr>
+                  <tr><td class="num">4</td><td class="len">7</td><td class="cyc">2 4 13 8 16 7 9 2</td></tr>
+                  <tr><td class="num">5</td><td class="len">5</td><td class="cyc">2 15 5 11 4 2</td></tr>
+                  <tr><td class="num">6</td><td class="len">6</td><td class="cyc">2 9 14 3 10 15 2</td></tr>
+                  <tr><td class="num">7</td><td class="len">5</td><td class="cyc">3 14 6 13 4 3</td></tr>
+                  <tr><td class="num">8</td><td class="len">5</td><td class="cyc">5 15 10 7 16 5</td></tr>
+                  <tr><td class="num">9</td><td class="len">5</td><td class="cyc">6 14 9 7 12 6</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+        </div>
+        <div class="col">
+          <p>The embedding of $Y'$ is not polyhedral, since faces 3 and 4 meet in the vertices 4 and 7 and have no common edge, and Lemma 2 does not need it to be. The two conditions of Lemma 2 on the faces are checked directly.</p>
+        </div>
+<pre class="code"><span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(Bprime, algorithm="none", output_format="faces")
+<span class="o">&gt;&gt;&gt;</span> edges = [{frozenset(f[i:i + 2]) for i in range(len(f) - 1)} for f in faces]
+<span class="o">&gt;&gt;&gt;</span> genus, len(faces), all(len(set(f[:-1])) == len(f) - 1 for f in faces)
+<span class="o">(1, 9, True)</span>
+<span class="o">&gt;&gt;&gt;</span> max(len(a &amp; b) for i, a in enumerate(edges) for b in edges[i + 1:])
+<span class="o">1</span></pre>
+        <div class="files">
+          <table>
+            <thead><tr><th scope="col">File</th><th scope="col">$Y'$</th></tr></thead>
+            <tbody>
+              <tr><td>Rotation system</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/Bprime/rotation.txt" target="_blank" rel="noopener">rotation.txt</a></td></tr>
+              <tr><td>Facial cycles</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/Bprime/faces.txt" target="_blank" rel="noopener">faces.txt</a></td></tr>
+              <tr><td>Vertices of $B$</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/Bprime/labels.txt" target="_blank" rel="noopener">labels.txt</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="col" id="section-5">The graphs on 64 and 76 vertices</h2>
+        <div class="col">
+          <p>Section 5 of the paper gives a second counterexample in genus three, on 64 vertices, formed from the Petersen graph $P$ by three successive dot products with <span class="nobr">$Sn_7$,</span> and a star product of it with the Heawood graph on 76 vertices in genus four. In the graph on 64 vertices, the vertices $1,\dots,4$ come from $P$, and $5,\dots,24$, $25,\dots,44$ and $45,\dots,64$ are the three copies of <span class="nobr">$X$.</span> In the graph on 76 vertices, the vertices $1,\dots,63$ are the vertices $2,\dots,64$ of the graph on 64 vertices, and $64,\dots,76$ are the Heawood graph minus a vertex.</p>
+        </div>
+<pre class="code"><span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(G64, algorithm="none", output_format="faces")
+<span class="o">&gt;&gt;&gt;</span> genus, len(faces), gg.is_polyhedral(faces)
+<span class="o">(3, 28, True)</span>
+<span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(G76, algorithm="none", output_format="faces")
+<span class="o">&gt;&gt;&gt;</span> genus, len(faces), gg.is_polyhedral(faces)
+<span class="o">(4, 32, True)</span></pre>
+        <div class="faces">
+          <figure>
+            <figcaption><span class="nobr">64 vertices,</span> 28 faces</figcaption>
             <div>
               <table>
                 <thead><tr><th scope="col">Face</th><th scope="col">Length</th><th scope="col">Closed walk</th></tr></thead>
@@ -226,7 +399,7 @@
             </div>
           </figure>
           <figure>
-            <figcaption><span class="nobr">$G_4$,</span> 32 faces</figcaption>
+            <figcaption><span class="nobr">76 vertices,</span> 32 faces</figcaption>
             <div>
               <table>
                 <thead><tr><th scope="col">Face</th><th scope="col">Length</th><th scope="col">Closed walk</th></tr></thead>
@@ -268,177 +441,22 @@
             </div>
           </figure>
         </div>
-
-
-        <h2 class="col" id="polyhedrality">Polyhedrality</h2>
-        <p class="col call"><code>gg.is_polyhedral(faces)</code></p>
         <div class="col">
-          <p>An embedding is polyhedral if every face is bounded by a cycle and any two faces meet in a single vertex, a single edge, or not at all. PAGE’s <a href="https://github.com/austinulrigg/genus/blob/polyhedral-check/src/graph_genus/_core.py#L186" target="_blank" rel="noopener"><code>is_polyhedral</code></a> checks this for every face and every pair of faces.</p>
+          <p>The graph on 64 vertices contains three pairwise disjoint copies of $X$, and the graph on 76 vertices contains three copies of $X$ and the Heawood graph minus a vertex, all pairwise disjoint, so they have genus at least three and four <a class="cite" href="#ref-1">[1]</a>. Given these lower bounds as <code>GLB</code>, PAGE reports genus three and four.</p>
         </div>
-<pre class="code"><span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(G3, algorithm="none", output_format="faces")
-<span class="o">&gt;&gt;&gt;</span> genus, len(faces), gg.is_polyhedral(faces)
-<span class="o">(3, 28, True)</span>
-<span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(G4, algorithm="none", output_format="faces")
-<span class="o">&gt;&gt;&gt;</span> genus, len(faces), gg.is_polyhedral(faces)
-<span class="o">(4, 32, True)</span></pre>
-
-        <h2 class="col" id="genus">Genus</h2>
-        <p class="col call"><code>GLB=3 ADJ=G3/rotation.txt ./page</code></p>
-        <div class="col">
-          <p>The graph $G_3$ contains three pairwise disjoint copies of <span class="nobr">$X=Sn_7-\{a_1a_2,b_1b_2\}$,</span> and $G_4$ contains three copies of $X$ and the Heawood graph minus a vertex, all pairwise disjoint. Each of these subgraphs contains a subdivision of <span class="nobr">$K_{3,3}$.</span> Since genus is additive over blocks <a class="cite" href="#ref-1">[1]</a>, $G_3$ has genus at least three and $G_4$ has genus at least four. Given these lower bounds as <code>GLB</code>, PAGE reports genus three and four.</p>
-        </div>
-<pre class="code">STDOUT=1 GLB=3 ADJ=G3/rotation.txt ../Genus/PAGE/page &gt; G3/page.out
-STDOUT=1 GLB=4 ADJ=G4/rotation.txt ../Genus/PAGE/page &gt; G4/page.out
-head -n 1 G3/page.out  <span class="c"># Solution with 28 cycles (genus 3) found in 0 iterations:</span>
-head -n 1 G4/page.out  <span class="c"># Solution with 32 cycles (genus 4) found in 0 iterations:</span></pre>
-
-        <h2 class="col" id="smaller">The counterexamples on 54 and 66 vertices</h2>
-        <div class="col">
-          <p>Section 5 of the paper gives a smaller counterexample in genus three. Let $B$ be the Blanuša snark on 18 vertices with graph6 code <code>Q???C@?GCoOoDO[?CcAO_?k?J??</code>, with its vertices numbered $0,\dots,17$ in the order of the code, and let $B'$ be obtained from $B$ by contracting the edges $\{3,13\}$ and <span class="nobr">$\{6,16\}$.</span> In the embedding of $B'$ in the torus below, every face is bounded by a cycle, two faces share at most one edge, and the order is alternating at both new vertices. Vertex 4 is the contracted edge $\{3,13\}$ and vertex 7 is the contracted edge <span class="nobr">$\{6,16\}$;</span> their orders $11,2,13,3$ and $12,10,16,9$ are $10,1,12,2$ and $11,9,17,8$ in the labels of $B$. By Lemma 2 of the paper, two successive dot products of $B$ with $Sn_7$ give a graph on 54 vertices with a polyhedral embedding in genus three and no Tait coloring, and a star product of this graph with the Heawood graph gives one on 66 vertices in genus four.</p>
-        </div>
-        <div class="faces">
-          <figure>
-            <figcaption><span class="nobr">$B'$,</span> rotation in the torus</figcaption>
-            <div>
-              <table>
-                <thead><tr><th scope="col">Vertex</th><th scope="col">In $B$</th><th scope="col">Neighbors in cyclic order</th></tr></thead>
-                <tbody>
-                  <tr><td class="num">1</td><td class="len">0</td><td class="cyc">8 11 12</td></tr>
-                  <tr><td class="num">2</td><td class="len">1</td><td class="cyc">4 15 9</td></tr>
-                  <tr><td class="num">3</td><td class="len">2</td><td class="cyc">4 14 10</td></tr>
-                  <tr><td class="num">4</td><td class="len">3</td><td class="cyc">11 2 13 3</td></tr>
-                  <tr><td class="num">5</td><td class="len">4</td><td class="cyc">11 16 15</td></tr>
-                  <tr><td class="num">6</td><td class="len">5</td><td class="cyc">12 14 13</td></tr>
-                  <tr><td class="num">7</td><td class="len">6</td><td class="cyc">12 10 16 9</td></tr>
-                  <tr><td class="num">8</td><td class="len">7</td><td class="cyc">1 13 16</td></tr>
-                  <tr><td class="num">9</td><td class="len">8</td><td class="cyc">2 14 7</td></tr>
-                  <tr><td class="num">10</td><td class="len">9</td><td class="cyc">3 15 7</td></tr>
-                  <tr><td class="num">11</td><td class="len">10</td><td class="cyc">1 5 4</td></tr>
-                  <tr><td class="num">12</td><td class="len">11</td><td class="cyc">1 7 6</td></tr>
-                  <tr><td class="num">13</td><td class="len">12</td><td class="cyc">4 8 6</td></tr>
-                  <tr><td class="num">14</td><td class="len">14</td><td class="cyc">3 6 9</td></tr>
-                  <tr><td class="num">15</td><td class="len">15</td><td class="cyc">2 5 10</td></tr>
-                  <tr><td class="num">16</td><td class="len">17</td><td class="cyc">5 8 7</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </figure>
-          <figure>
-            <figcaption><span class="nobr">$B'$,</span> 9 faces</figcaption>
-            <div>
-              <table>
-                <thead><tr><th scope="col">Face</th><th scope="col">Length</th><th scope="col">Closed walk</th></tr></thead>
-                <tbody>
-                  <tr><td class="num">1</td><td class="len">5</td><td class="cyc">1 8 13 6 12 1</td></tr>
-                  <tr><td class="num">2</td><td class="len">5</td><td class="cyc">1 11 5 16 8 1</td></tr>
-                  <tr><td class="num">3</td><td class="len">7</td><td class="cyc">1 12 7 10 3 4 11 1</td></tr>
-                  <tr><td class="num">4</td><td class="len">7</td><td class="cyc">2 4 13 8 16 7 9 2</td></tr>
-                  <tr><td class="num">5</td><td class="len">5</td><td class="cyc">2 15 5 11 4 2</td></tr>
-                  <tr><td class="num">6</td><td class="len">6</td><td class="cyc">2 9 14 3 10 15 2</td></tr>
-                  <tr><td class="num">7</td><td class="len">5</td><td class="cyc">3 14 6 13 4 3</td></tr>
-                  <tr><td class="num">8</td><td class="len">5</td><td class="cyc">5 15 10 7 16 5</td></tr>
-                  <tr><td class="num">9</td><td class="len">5</td><td class="cyc">6 14 9 7 12 6</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </figure>
-        </div>
-        <div class="col">
-          <p>The embedding of $B'$ is not polyhedral, since faces 3 and 4 meet in the vertices 4 and 7 and have no common edge, and Lemma 2 does not need it to be. The two conditions of Lemma 2 are checked directly.</p>
-        </div>
-<pre class="code"><span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(Bprime, algorithm="none", output_format="faces")
-<span class="o">&gt;&gt;&gt;</span> edges = [{frozenset(f[i:i + 2]) for i in range(len(f) - 1)} for f in faces]
-<span class="o">&gt;&gt;&gt;</span> genus, len(faces), all(len(set(f[:-1])) == len(f) - 1 for f in faces)
-<span class="o">(1, 9, True)</span>
-<span class="o">&gt;&gt;&gt;</span> max(len(a &amp; b) for i, a in enumerate(edges) for b in edges[i + 1:])
-<span class="o">1</span>
-<span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(G54, algorithm="none", output_format="faces")
-<span class="o">&gt;&gt;&gt;</span> genus, len(faces), gg.is_polyhedral(faces)
-<span class="o">(3, 23, True)</span>
-<span class="o">&gt;&gt;&gt;</span> genus, faces = gg.embed(G66, algorithm="none", output_format="faces")
-<span class="o">&gt;&gt;&gt;</span> genus, len(faces), gg.is_polyhedral(faces)
-<span class="o">(4, 27, True)</span></pre>
-        <div class="col">
-          <p>Vertices $1,\dots,53$ of the two graphs are the same, and vertex 54 of the graph on 54 vertices is replaced by the Heawood graph minus a vertex, numbered <span class="nobr">$54,\dots,66$.</span></p>
-        </div>
-        <div class="faces">
-          <figure>
-            <figcaption><span class="nobr">54 vertices,</span> 23 faces</figcaption>
-            <div>
-              <table>
-                <thead><tr><th scope="col">Face</th><th scope="col">Length</th><th scope="col">Closed walk</th></tr></thead>
-                <tbody>
-                  <tr><td class="num">1</td><td class="len">6</td><td class="cyc">1 6 12 7 2 11 1</td></tr>
-                  <tr><td class="num">2</td><td class="len">13</td><td class="cyc">1 41 49 36 44 13 5 10 24 26 19 32 6 1</td></tr>
-                  <tr><td class="num">3</td><td class="len">9</td><td class="cyc">1 11 3 8 37 47 40 51 41 1</td></tr>
-                  <tr><td class="num">4</td><td class="len">16</td><td class="cyc">2 7 52 43 53 34 48 37 8 54 9 17 27 20 31 21 2</td></tr>
-                  <tr><td class="num">5</td><td class="len">8</td><td class="cyc">2 21 29 16 24 10 3 11 2</td></tr>
-                  <tr><td class="num">6</td><td class="len">5</td><td class="cyc">3 10 5 54 8 3</td></tr>
-                  <tr><td class="num">7</td><td class="len">5</td><td class="cyc">4 9 54 5 13 4</td></tr>
-                  <tr><td class="num">8</td><td class="len">10</td><td class="cyc">4 12 6 32 23 33 14 28 17 9 4</td></tr>
-                  <tr><td class="num">9</td><td class="len">8</td><td class="cyc">4 13 44 46 39 52 7 12 4</td></tr>
-                  <tr><td class="num">10</td><td class="len">7</td><td class="cyc">14 22 30 19 26 18 28 14</td></tr>
-                  <tr><td class="num">11</td><td class="len">8</td><td class="cyc">14 33 20 27 25 16 29 22 14</td></tr>
-                  <tr><td class="num">12</td><td class="len">5</td><td class="cyc">15 23 32 19 30 15</td></tr>
-                  <tr><td class="num">13</td><td class="len">5</td><td class="cyc">15 31 20 33 23 15</td></tr>
-                  <tr><td class="num">14</td><td class="len">6</td><td class="cyc">15 30 22 29 21 31 15</td></tr>
-                  <tr><td class="num">15</td><td class="len">5</td><td class="cyc">16 25 18 26 24 16</td></tr>
-                  <tr><td class="num">16</td><td class="len">5</td><td class="cyc">17 28 18 25 27 17</td></tr>
-                  <tr><td class="num">17</td><td class="len">7</td><td class="cyc">34 42 50 39 46 38 48 34</td></tr>
-                  <tr><td class="num">18</td><td class="len">8</td><td class="cyc">34 53 40 47 45 36 49 42 34</td></tr>
-                  <tr><td class="num">19</td><td class="len">5</td><td class="cyc">35 43 52 39 50 35</td></tr>
-                  <tr><td class="num">20</td><td class="len">5</td><td class="cyc">35 51 40 53 43 35</td></tr>
-                  <tr><td class="num">21</td><td class="len">6</td><td class="cyc">35 50 42 49 41 51 35</td></tr>
-                  <tr><td class="num">22</td><td class="len">5</td><td class="cyc">36 45 38 46 44 36</td></tr>
-                  <tr><td class="num">23</td><td class="len">5</td><td class="cyc">37 48 38 45 47 37</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </figure>
-          <figure>
-            <figcaption><span class="nobr">66 vertices,</span> 27 faces</figcaption>
-            <div>
-              <table>
-                <thead><tr><th scope="col">Face</th><th scope="col">Length</th><th scope="col">Closed walk</th></tr></thead>
-                <tbody>
-                  <tr><td class="num">1</td><td class="len">6</td><td class="cyc">1 6 12 7 2 11 1</td></tr>
-                  <tr><td class="num">2</td><td class="len">13</td><td class="cyc">1 41 49 36 44 13 5 10 24 26 19 32 6 1</td></tr>
-                  <tr><td class="num">3</td><td class="len">9</td><td class="cyc">1 11 3 8 37 47 40 51 41 1</td></tr>
-                  <tr><td class="num">4</td><td class="len">20</td><td class="cyc">2 7 52 43 53 34 48 37 8 54 57 60 59 56 9 17 27 20 31 21 2</td></tr>
-                  <tr><td class="num">5</td><td class="len">8</td><td class="cyc">2 21 29 16 24 10 3 11 2</td></tr>
-                  <tr><td class="num">6</td><td class="len">9</td><td class="cyc">3 10 5 64 61 62 65 54 8 3</td></tr>
-                  <tr><td class="num">7</td><td class="len">9</td><td class="cyc">4 9 56 55 66 63 64 5 13 4</td></tr>
-                  <tr><td class="num">8</td><td class="len">10</td><td class="cyc">4 12 6 32 23 33 14 28 17 9 4</td></tr>
-                  <tr><td class="num">9</td><td class="len">8</td><td class="cyc">4 13 44 46 39 52 7 12 4</td></tr>
-                  <tr><td class="num">10</td><td class="len">7</td><td class="cyc">14 22 30 19 26 18 28 14</td></tr>
-                  <tr><td class="num">11</td><td class="len">8</td><td class="cyc">14 33 20 27 25 16 29 22 14</td></tr>
-                  <tr><td class="num">12</td><td class="len">5</td><td class="cyc">15 23 32 19 30 15</td></tr>
-                  <tr><td class="num">13</td><td class="len">5</td><td class="cyc">15 31 20 33 23 15</td></tr>
-                  <tr><td class="num">14</td><td class="len">6</td><td class="cyc">15 30 22 29 21 31 15</td></tr>
-                  <tr><td class="num">15</td><td class="len">5</td><td class="cyc">16 25 18 26 24 16</td></tr>
-                  <tr><td class="num">16</td><td class="len">5</td><td class="cyc">17 28 18 25 27 17</td></tr>
-                  <tr><td class="num">17</td><td class="len">7</td><td class="cyc">34 42 50 39 46 38 48 34</td></tr>
-                  <tr><td class="num">18</td><td class="len">8</td><td class="cyc">34 53 40 47 45 36 49 42 34</td></tr>
-                  <tr><td class="num">19</td><td class="len">5</td><td class="cyc">35 43 52 39 50 35</td></tr>
-                  <tr><td class="num">20</td><td class="len">5</td><td class="cyc">35 51 40 53 43 35</td></tr>
-                  <tr><td class="num">21</td><td class="len">6</td><td class="cyc">35 50 42 49 41 51 35</td></tr>
-                  <tr><td class="num">22</td><td class="len">5</td><td class="cyc">36 45 38 46 44 36</td></tr>
-                  <tr><td class="num">23</td><td class="len">5</td><td class="cyc">37 48 38 45 47 37</td></tr>
-                  <tr><td class="num">24</td><td class="len">6</td><td class="cyc">54 65 66 55 58 57 54</td></tr>
-                  <tr><td class="num">25</td><td class="len">6</td><td class="cyc">55 56 59 62 61 58 55</td></tr>
-                  <tr><td class="num">26</td><td class="len">6</td><td class="cyc">57 58 61 64 63 60 57</td></tr>
-                  <tr><td class="num">27</td><td class="len">6</td><td class="cyc">59 60 63 66 65 62 59</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </figure>
-        </div>
+<pre class="code">STDOUT=1 GLB=3 ADJ=G64/rotation.txt ../Genus/PAGE/page &gt; G64/page.out
+STDOUT=1 GLB=4 ADJ=G76/rotation.txt ../Genus/PAGE/page &gt; G76/page.out
+head -n 1 G64/page.out  <span class="c"># Solution with 28 cycles (genus 3) found in 0 iterations:</span>
+head -n 1 G76/page.out  <span class="c"># Solution with 32 cycles (genus 4) found in 0 iterations:</span></pre>
         <div class="files">
           <table>
-            <thead><tr><th scope="col">File</th><th scope="col">$B'$</th><th scope="col">54 vertices</th><th scope="col">66 vertices</th></tr></thead>
+            <thead><tr><th scope="col">File</th><th scope="col">64 vertices</th><th scope="col">76 vertices</th></tr></thead>
             <tbody>
-              <tr><td>Rotation system</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/Bprime/rotation.txt" target="_blank" rel="noopener">rotation.txt</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G54/rotation.txt" target="_blank" rel="noopener">rotation.txt</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G66/rotation.txt" target="_blank" rel="noopener">rotation.txt</a></td></tr>
-              <tr><td>Facial cycles</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/Bprime/faces.txt" target="_blank" rel="noopener">faces.txt</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G54/faces.txt" target="_blank" rel="noopener">faces.txt</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G66/faces.txt" target="_blank" rel="noopener">faces.txt</a></td></tr>
+              <tr><td>Rotation system</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G64/rotation.txt" target="_blank" rel="noopener">rotation.txt</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G76/rotation.txt" target="_blank" rel="noopener">rotation.txt</a></td></tr>
+              <tr><td>Facial cycles</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G64/faces.txt" target="_blank" rel="noopener">faces.txt</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G76/faces.txt" target="_blank" rel="noopener">faces.txt</a></td></tr>
+              <tr><td>Drawing</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G64/drawing.svg" target="_blank" rel="noopener">drawing.svg</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G76/drawing.svg" target="_blank" rel="noopener">drawing.svg</a></td></tr>
+              <tr><td>3D model</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G64/model.obj" target="_blank" rel="noopener">model.obj</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G76/model.obj" target="_blank" rel="noopener">model.obj</a></td></tr>
+              <tr><td>PAGE’s output for the genus</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G64/page.out" target="_blank" rel="noopener">page.out</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G76/page.out" target="_blank" rel="noopener">page.out</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -455,10 +473,10 @@ rows = open("G3/rotation.txt").read().splitlines()[1:]
 rotation = [[int(v) - 1 for v in row.split()] for row in rows]
 
 genus, faces = gg.embed(rotation, algorithm="none", output_format="faces")
-print(genus, len(faces), gg.is_polyhedral(faces))  <span class="c"># 3 28 True</span>
+print(genus, len(faces), gg.is_polyhedral(faces))  <span class="c"># 3 23 True</span>
 genus, obj = gg.embed(rotation, algorithm="none", output_format="3D")</pre>
         <div class="col">
-          <p>For <code>G4/rotation.txt</code> the same lines print <code>4 32 True</code>. The genus uses PAGE’s C program from <a href="https://github.com/SanderGi/Genus" target="_blank" rel="noopener">Alexander Metzger’s repository</a>, built next to the supplement repository.</p>
+          <p>For <code>G4/rotation.txt</code> the same lines print <code>4 27 True</code>. The genus of the graphs on 64 and 76 vertices uses PAGE’s C program from <a href="https://github.com/SanderGi/Genus" target="_blank" rel="noopener">Alexander Metzger’s repository</a>, built next to the supplement repository.</p>
         </div>
 <pre class="code">git clone https://github.com/SanderGi/Genus.git ../Genus
 make -C ../Genus/PAGE page</pre>
@@ -468,8 +486,8 @@ make -C ../Genus/PAGE page</pre>
             <tbody>
               <tr><td>Rotation system</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G3/rotation.txt" target="_blank" rel="noopener">rotation.txt</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G4/rotation.txt" target="_blank" rel="noopener">rotation.txt</a></td></tr>
               <tr><td>Facial cycles</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G3/faces.txt" target="_blank" rel="noopener">faces.txt</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G4/faces.txt" target="_blank" rel="noopener">faces.txt</a></td></tr>
+              <tr><td>Drawing</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G3/drawing.svg" target="_blank" rel="noopener">drawing.svg</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G4/drawing.svg" target="_blank" rel="noopener">drawing.svg</a></td></tr>
               <tr><td>3D model</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G3/model.obj" target="_blank" rel="noopener">model.obj</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G4/model.obj" target="_blank" rel="noopener">model.obj</a></td></tr>
-              <tr><td>PAGE’s output for the genus</td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G3/page.out" target="_blank" rel="noopener">page.out</a></td><td><a href="https://github.com/austinulrigg/grunbaum-edge-coloring-conjecture/blob/main/G4/page.out" target="_blank" rel="noopener">page.out</a></td></tr>
             </tbody>
           </table>
         </div>
