@@ -49,7 +49,7 @@
 <div class="td-shell">
 <div class="td-hero">
 <h1>PAGE results</h1>
-<p class="pr-lead">Graphs whose orientable genus has been computed exactly with <a href="https://arxiv.org/abs/2411.07347">PAGE</a>, with the time each computation took.</p>
+<p class="pr-lead">Graphs whose orientable genus has been computed exactly with <a href="https://arxiv.org/abs/2411.07347">PAGE</a> or an adapted version, with the time each computation took.</p>
 <nav class="td-page-links" aria-label="PAGE">
 <a href="https://genus.sandergi.com">Compute a genus</a>
 <a href="data/page-results.csv" download>Download the table (CSV)</a>
@@ -73,7 +73,7 @@
 </div>
 <p id="pr-error" class="td-notice" role="alert" hidden>The table could not be loaded. <a href="data/page-results.csv">Download it directly.</a></p>
 
-<p class="td-credit">The first rows of this table come from the results table in <a href="https://github.com/SanderGi/Genus">Alexander Metzger’s Genus repository</a>. Times marked <span class="pr-mark">†</span> are from that table. The other times were measured on a MacBook Pro with an M4 Pro chip. A time is the length of the whole PAGE run, including the search that proves no embedding of smaller genus exists.</p>
+<p class="td-credit">Times marked <span class="pr-mark">†</span> come from the results table in <a href="https://github.com/SanderGi/Genus">Alexander Metzger’s Genus repository</a>. Results marked <span class="pr-mark">*</span> were computed with an adapted version of PAGE. When both versions have measured the same graph, the ordinary PAGE timing is shown. Times marked <span class="pr-mark">‡</span> were measured on Linux; times without <span class="pr-mark">†</span> or <span class="pr-mark">‡</span> were measured on a MacBook Pro with an M4 Pro chip. Hardware, concurrent jobs and measurement details are recorded in the CSV. Timings from different environments are not controlled speed comparisons.</p>
 </div>
 </main>
 <footer class="footer"><span>&copy; 2026 Austin Ulrigg</span><a href="tools.html">Tools and data</a></footer>
@@ -148,14 +148,23 @@
     var td = document.createElement("td");
     if (r.page_seconds !== "") {
       var s = parseFloat(r.page_seconds);
-      td.textContent = s < 10 ? s.toFixed(3) : s < 100 ? s.toFixed(1) : String(Math.round(s));
+      td.textContent = s < 10 ? s.toFixed(3) : s.toFixed(1);
     } else {
       td.textContent = r.time_note && r.time_note !== "---" ? r.time_note : "";
       td.className = "pr-note";
     }
-    if (r.timed_on !== "MacBook Pro M4 Pro") {
-      var m = document.createElement("span"); m.className = "pr-mark"; m.textContent = "†";
-      m.title = "Time from Alexander Metzger's table"; td.appendChild(m);
+    td.title = [r.timed_on, r.concurrency, r.time_note].filter(function (v) { return v && v !== "---"; }).join("; ");
+    function mark(symbol, title) {
+      var m = document.createElement("span"); m.className = "pr-mark"; m.textContent = symbol;
+      m.title = title; td.appendChild(m);
+    }
+    if (r.algorithm === "PAGE adapted") {
+      mark("*", "Computed with an adapted version of PAGE");
+    }
+    if (r.timed_on === "Alexander Metzger's table") {
+      mark("†", "Time from Alexander Metzger's table");
+    } else if (/Linux/i.test(r.timed_on)) {
+      mark("‡", "Measured on " + r.timed_on);
     }
     return td;
   }
