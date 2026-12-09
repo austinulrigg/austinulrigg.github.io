@@ -153,7 +153,7 @@
       td.textContent = r.time_note && r.time_note !== "---" ? r.time_note : "";
       td.className = "pr-note";
     }
-    td.title = [r.timed_on, r.concurrency, r.time_note].filter(function (v) { return v && v !== "---"; }).join("; ");
+    td.title = [r.timed_on, r.concurrency, r.time_kind, r.time_note].filter(function (v) { return v && v !== "---"; }).join("; ");
     function mark(symbol, title) {
       var m = document.createElement("span"); m.className = "pr-mark"; m.textContent = symbol;
       m.title = title; td.appendChild(m);
