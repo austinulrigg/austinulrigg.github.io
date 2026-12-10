@@ -25,6 +25,13 @@
 #torus-db th.pr-left, #torus-db td.pr-left {text-align:left;}
 #torus-db .pr-mark {font-size:13px;vertical-align:super;margin-left:2px;color:#5802a8;}
 #torus-db .pr-note {color:#414851;font-size:16px;}
+/* PAGE results pagination v1 */
+#torus-db .pr-pager {display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px;}
+#torus-db .pr-pager[hidden] {display:none;}
+#torus-db .pr-pager-bottom {margin-top:20px;}
+#torus-db .pr-pager button:disabled {opacity:.45;cursor:default;}
+#torus-db .pr-pager span {white-space:nowrap;}
+#pr-count {scroll-margin-top:24px;}
 @media(max-width:760px){#torus-db td {padding:8px 10px;}}
 </style>
 </head>
@@ -54,7 +61,6 @@
 <a href="https://genus.sandergi.com">Compute a genus</a>
 <a href="data/page-results.csv" download>Download the table (CSV)</a>
 </nav>
-<p class="pr-lead pr-note">Added December 9, 2026: 3,681 results supplied by Alexander Metzger using an adapted version of PAGE. These timings cover the first independently verified successful attempt under concurrent load; earlier attempts and independent verification are excluded.</p>
 </div>
 
 <div class="pr-toolbar">
@@ -63,7 +69,12 @@
 </div>
 
 <div class="td-results-head">
-<div><strong id="pr-count" aria-live="polite">Loading graphs…</strong></div>
+<div><strong id="pr-count" aria-live="polite" tabindex="-1">Loading graphs…</strong></div>
+<nav class="pr-pager" id="pr-pager-top" aria-label="Results pages, top" hidden>
+<button type="button" class="td-control" id="pr-prev-top" aria-controls="pr-body" disabled>Previous</button>
+<span id="pr-status-top"></span>
+<button type="button" class="td-control" id="pr-next-top" aria-controls="pr-body" disabled>Next</button>
+</nav>
 </div>
 
 <div class="td-table-wrap" role="region" aria-label="PAGE results" tabindex="0">
@@ -72,6 +83,11 @@
 <tbody id="pr-body"></tbody>
 </table>
 </div>
+<nav class="pr-pager pr-pager-bottom" id="pr-pager-bottom" aria-label="Results pages, bottom" hidden>
+<button type="button" class="td-control" id="pr-prev-bottom" aria-controls="pr-body" disabled>Previous</button>
+<span id="pr-status-bottom"></span>
+<button type="button" class="td-control" id="pr-next-bottom" aria-controls="pr-body" disabled>Next</button>
+</nav>
 <p id="pr-error" class="td-notice" role="alert" hidden>The table could not be loaded. <a href="data/page-results.csv">Download it directly.</a></p>
 
 <p class="td-credit">Times marked <span class="pr-mark">†</span> come from the results table in <a href="https://github.com/SanderGi/Genus">Alexander Metzger’s Genus repository</a>. Results marked <span class="pr-mark">*</span> were computed with an adapted version of PAGE. When both versions have measured the same graph, the ordinary PAGE timing is shown. Times marked <span class="pr-mark">‡</span> were measured on Linux; times without <span class="pr-mark">†</span> or <span class="pr-mark">‡</span> were measured on a MacBook Pro with an M4 Pro chip.</p>
@@ -89,7 +105,8 @@
     {key: "genus", label: "Genus", num: true},
     {key: "page_seconds", label: "Time (s)", num: true}
   ];
-  var rows = [], sortKey = "family", sortDir = 1;
+  var rows = [], sortKey = "family", sortDir = 1, pageIndex = 0;
+  var pageSize = 50;
   var $ = function (id) { return document.getElementById(id); };
 
   function parseCSV(text) {
@@ -139,7 +156,7 @@
       b.type = "button"; b.textContent = c.label;
       b.addEventListener("click", function () {
         if (sortKey === c.key) sortDir = -sortDir; else { sortKey = c.key; sortDir = 1; }
-        render();
+        resetPage();
       });
       th.appendChild(b); $("pr-head").appendChild(th);
     });
@@ -170,6 +187,18 @@
     return td;
   }
 
+  function resetPage() {
+    pageIndex = 0;
+    render();
+  }
+
+  function changePage(step) {
+    pageIndex += step;
+    render();
+    $("pr-count").focus({preventScroll: true});
+    $("pr-count").scrollIntoView({block: "start"});
+  }
+
   function render() {
     head();
     var q = $("pr-search").value.trim().toLowerCase().replace(/\s+/g, "");
@@ -177,9 +206,12 @@
     var shown = rows.filter(function (r) {
       return (!fam || r.family === fam) && (!q || r.graph.toLowerCase().replace(/\s+/g, "").indexOf(q) >= 0);
     }).sort(compare);
+    var pageCount = Math.max(1, Math.ceil(shown.length / pageSize));
+    pageIndex = Math.max(0, Math.min(pageIndex, pageCount - 1));
+    var first = pageIndex * pageSize;
     var body = $("pr-body"); body.innerHTML = "";
     var frag = document.createDocumentFragment();
-    shown.forEach(function (r) {
+    shown.slice(first, first + pageSize).forEach(function (r) {
       var tr = document.createElement("tr");
       COLS.forEach(function (c) {
         if (c.key === "page_seconds") { tr.appendChild(timeCell(r)); return; }
@@ -191,9 +223,18 @@
       frag.appendChild(tr);
     });
     body.appendChild(frag);
-    $("pr-count").textContent = shown.length === rows.length
-      ? rows.length + " graphs"
-      : shown.length + " of " + rows.length + " graphs";
+    var total = rows.length.toLocaleString();
+    var matches = shown.length.toLocaleString();
+    $("pr-count").textContent = shown.length
+      ? (first + 1).toLocaleString() + "–" + Math.min(first + pageSize, shown.length).toLocaleString()
+        + " of " + matches + " graphs" + (shown.length === rows.length ? "" : " (" + total + " total)")
+      : "No matching graphs (" + total + " total)";
+    ["top", "bottom"].forEach(function (position) {
+      $("pr-pager-" + position).hidden = shown.length <= pageSize;
+      $("pr-status-" + position).textContent = "Page " + (pageIndex + 1) + " of " + pageCount;
+      $("pr-prev-" + position).disabled = pageIndex === 0;
+      $("pr-next-" + position).disabled = pageIndex >= pageCount - 1;
+    });
   }
 
   fetch("data/page-results.csv", {cache: "no-cache"}).then(function (res) {
@@ -206,8 +247,12 @@
       var o = document.createElement("option"); o.value = f; o.textContent = f + " (" + fams[f] + ")";
       $("pr-family").appendChild(o);
     });
-    $("pr-search").addEventListener("input", render);
-    $("pr-family").addEventListener("change", render);
+    $("pr-search").addEventListener("input", resetPage);
+    $("pr-family").addEventListener("change", resetPage);
+    ["top", "bottom"].forEach(function (position) {
+      $("pr-prev-" + position).addEventListener("click", function () { changePage(-1); });
+      $("pr-next-" + position).addEventListener("click", function () { changePage(1); });
+    });
     render();
   }).catch(function () {
     $("pr-count").textContent = "";
