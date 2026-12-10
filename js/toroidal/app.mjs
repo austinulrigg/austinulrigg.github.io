@@ -46,21 +46,20 @@ async function loadRecent(){
       /^https:\/\/github\.com\/austinulrigg\/austinulrigg\.github\.io\/commit\/[0-9a-f]{40}$/.test(row.source))
       .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,6);
     if(!rows.length){message.textContent='No verified release batches yet.';return;}
-    const when=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'});
     for(const row of rows){
       const item=document.createElement('li'),title=document.createElement('strong'),
-        credit=document.createElement('p'),time=document.createElement('time'),link=document.createElement('a');
+        credit=document.createElement('p'),source=document.createElement('p'),link=document.createElement('a');
       title.textContent=row.kind==='initial-import'?`Initial import · ${row.added.toLocaleString()} graphs`:`+${row.added.toLocaleString()} ${row.added===1?'obstruction':'obstructions'}`;
       title.title=`${row.minorAdded.toLocaleString()} minor-order obstructions`;
       const submittedBy=Array.isArray(row.submittedBy)?row.submittedBy.filter(name=>typeof name==='string'&&name.trim()):[];
       credit.textContent=row.kind==='initial-import'?`From ${row.creditedTo.join(' and ')}`:
         submittedBy.length?`Submitted by ${submittedBy.join(' and ')}`:'Submitted by: not recorded';
-      time.dateTime=row.publishedAt;
+      source.style.margin='0';
       link.href=row.source;
-      link.textContent=when.format(new Date(row.publishedAt));
-      link.setAttribute('aria-label',`Source for release ${row.release}, published ${link.textContent}`);
-      time.append(link);
-      item.append(title,credit,time);
+      link.textContent='Source';
+      link.setAttribute('aria-label',`Source: ${title.textContent}`);
+      source.append(link);
+      item.append(title,credit,source);
       list.append(item);
     }
     message.hidden=true;list.hidden=false;
