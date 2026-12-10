@@ -148,7 +148,7 @@
     var td = document.createElement("td");
     if (r.page_seconds !== "") {
       var s = parseFloat(r.page_seconds);
-      td.textContent = s < 10 ? s.toFixed(3) : s.toFixed(1);
+      td.textContent = s > 0 && s < 0.001 ? "<0.001" : s < 10 ? s.toFixed(3) : s.toFixed(1);
     } else {
       td.textContent = r.time_note && r.time_note !== "---" ? r.time_note : "";
       td.className = "pr-note";
